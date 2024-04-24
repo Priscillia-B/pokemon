@@ -1,4 +1,5 @@
 package PokemonData.Elements;
 
-public class Element {
+public abstract class Element {
+    public abstract Element getAvantage();
 }

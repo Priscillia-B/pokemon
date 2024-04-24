@@ -31,4 +31,9 @@ public class Pokemon {
         }
         return false;
     }
+
+    public void test()
+    {
+        m_element.getAvantage();
+    }
 }
