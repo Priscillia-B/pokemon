@@ -19,29 +19,63 @@ package PokemonData
     {
         abstract class Element
         {
-            
+            + {abstract} getAvantage() : String
+            + {abstract} toString() : String
         }
         
         class Terre
         {
-            
+            + getAvantage() : String
+            + toString() : String
         }
         
         class Eau
         {
-        
+            + getAvantage() : String
+            + toString() : String
         }
         
         class Feu
         {
-        
+            + getAvantage() : String
+            + toString() : String
         }
         
         class Air
         {
-        
+            + getAvantage() : String
+            + toString() : String
         }
     }
+}
+
+package Partie
+{
+    class Deck
+    {
+        ~ piocher() : Pokemon
+    }
+
+    class EnMain
+    {
+        + piocher()
+        + jouer()
+    }
+
+    class Terrain
+    {
+
+    }
+
+    class Defausse
+    {
+        + ajoutDefausse(carte : Pokemon)
+    }
+}
+
+class Joueur
+{
+
 }
 
 Terre -u-|>  Element
@@ -49,6 +83,10 @@ Eau -u-|>  Element
 Feu -u-|>  Element
 Air -u-|>  Element
 
-Pokemon "*" o----> "1\n - m_element" Element : possède un >
+Pokemon "*" o----> "1\n - m_element" Element : possède >
+Deck "*" o----> "0..21\n - m_stock" Pokemon : contient >
+EnMain "*" o----> "0..5\n - m_stock" Pokemon : possède >
+Terrain "*" o----> "0..3\n - m_stock" Pokemon : utilise >
+Defausse "*" o----> "*\n - m_stock" Pokemon : contient >
 
 @enduml

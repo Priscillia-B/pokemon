@@ -7,6 +7,12 @@ public class Main
   {
     System.out.println("Lancement du jeu ...");
 
-    Pokemon tortipouss = new Pokemon("Totritpouss", 50, 30, new Terre());
+    Pokemon tortipouss = new Pokemon("Tortipouss", 50, 30, new Terre());
+    Pokemon tiplouf = new Pokemon("Tiplouf", 50, 30, new Eau());
+    tortipouss.attaquer(tiplouf);
+
+    System.out.println(tortipouss);
+    System.out.println(tiplouf);
+
   }
 }

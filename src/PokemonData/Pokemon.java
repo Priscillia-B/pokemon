@@ -18,22 +18,25 @@ public class Pokemon {
 
     public void attaquer(Pokemon cible)
     {
-        cible.recevoirAttaque(m_att);
+        cible.recevoirAttaque(m_att, m_element.getAvantage());
     }
 
-    boolean recevoirAttaque(int puissance)
+    void recevoirAttaque(int puissance, String element)
     {
         m_pv -= puissance;
-        if(m_pv <= 0)
+        if(element.equals(m_element.toString()))
         {
-            m_pv = 0;
-            return true;
+            m_pv -= 10;
         }
-        return false;
     }
 
     public void test()
     {
         m_element.getAvantage();
+    }
+
+    @Override
+    public String toString() {
+        return m_nom + " : type " + m_element.toString() + ", " + m_pv + "PV, " + m_att + " de puissance";
     }
 }
