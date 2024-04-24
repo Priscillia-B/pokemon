@@ -1,0 +1,54 @@
+@startuml
+skinparam groupInheritance 2
+
+package PokemonData
+{
+    class Pokemon
+    {
+        - m_nom : String
+        - m_pv : Integer
+        - m_att : Integer
+        
+        + <<Create>> Pokemon(nom : String, vie : Integer, attaque : Integer)
+        + attaquer(cible : Pokemon)
+        ~ recevoirAttaque(degats : Integer) : Boolean
+        ~ tombeKO()
+    }
+    
+    package Elements
+    {
+        abstract class Element
+        {
+            
+        }
+        
+        class Terre
+        {
+            
+        }
+        
+        class Eau
+        {
+        
+        }
+        
+        class Feu
+        {
+        
+        }
+        
+        class Air
+        {
+        
+        }
+    }
+}
+
+Terre -u-|>  Element
+Eau -u-|>  Element
+Feu -u-|>  Element
+Air -u-|>  Element
+
+Pokemon "*" o----> "1\n - m_element" Element : possède un >
+
+@enduml
