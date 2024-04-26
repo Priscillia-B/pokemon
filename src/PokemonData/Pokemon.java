@@ -2,12 +2,26 @@ package PokemonData;
 
 import PokemonData.Elements.*;
 
+/*
+Classe d'un Pokémon contenant son nom, points de vie, attaque et Element afin d'interagir avec d'autres.
+@member nom : Nom du Pokémon
+@member pv : Nombre de points de vie (entier), Pokémon considéré KO si ≤ 0
+@member att : Puissance d'attaque du Pokémon, entier strictement positif
+@member element : Élément du Pokémon déterminant son affinité envers un autre élément.
+*/
 public class Pokemon {
     private String m_nom;
     private int m_pv;
     private int m_att;
     private Element m_element;
 
+    /**
+     * Créé un nouveau Pokémon avec toutes ses informations indiquées
+     * @param nom : Nom du Pokémon
+     * @param vie : Nombre de points de vie strictement positif
+     * @param attaque : Puissance d'attaque du Pokémon strictement positif
+     * @param element : Élément du Pokémon
+     */
     public Pokemon(String nom, int vie, int attaque, Element element)
     {
         m_nom = nom;
@@ -16,11 +30,20 @@ public class Pokemon {
         m_element = element;
     }
 
+    /**
+     * Permet d'attaquer un autre Pokémon pour baisser ses PV
+     * @param cible : Pokémon à attaquer
+     */
     public void attaquer(Pokemon cible)
     {
         cible.recevoirAttaque(m_att, m_element.getAvantage());
     }
 
+    /**
+     * S'active quand un autre Pokémon attaque celui-ci pour mettre à jour ses PV en fonction des avantages d'éléments
+     * @param puissance : Puissance d'attaque de l'attaquant
+     * @param element : Nom de l'élément contre lequel l'attaquant à un avantage.
+     */
     void recevoirAttaque(int puissance, String element)
     {
         m_pv -= puissance;
@@ -30,11 +53,10 @@ public class Pokemon {
         }
     }
 
-    public void test()
-    {
-        m_element.getAvantage();
-    }
-
+    /**
+     * Créé un String contenant les informations d'un Pokémon
+     * @return : String des informations
+     */
     @Override
     public String toString() {
         return m_nom + " : type " + m_element.toString() + ", " + m_pv + "PV, " + m_att + " de puissance";
