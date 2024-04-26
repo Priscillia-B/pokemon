@@ -51,32 +51,22 @@ package PokemonData
 
 package Partie
 {
-    class Deck
-    {
-        ~ piocher() : Pokemon
-    }
-
-    class EnMain
-    {
-        + piocher()
-        + jouer()
-    }
 
     class Terrain
     {
 
     }
 
-    class Defausse
+    class Joueur
     {
         + ajoutDefausse(carte : Pokemon)
+        + piocher()
+        + placerPokemon()
     }
+  
 }
 
-class Joueur
-{
 
-}
 
 Terre -u-|>  Element
 Eau -u-|>  Element
@@ -84,9 +74,12 @@ Feu -u-|>  Element
 Air -u-|>  Element
 
 Pokemon "*" o----> "1\n - m_element" Element : possède >
-Deck "*" o----> "0..21\n - m_stock" Pokemon : contient >
-EnMain "*" o----> "0..5\n - m_stock" Pokemon : possède >
-Terrain "*" o----> "0..3\n - m_stock" Pokemon : utilise >
-Defausse "*" o----> "*\n - m_stock" Pokemon : contient >
+Terrain "*" o----> "0..6\n - m_stock" Pokemon : utilise >
+
+Joueur "*" o----> "0..21  \n- m_deck\n" Pokemon :  possède >
+Joueur "*" o----> "0..5 \n - m_enMain" Pokemon : possède >
+Joueur "*" o----> "\t0..21 \n - m_defausse\n" Pokemon : possède >
+
+Joueur .----> Pokemon : <<uses>>
 
 @enduml
