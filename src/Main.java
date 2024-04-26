@@ -10,7 +10,7 @@ public class Main
   public static void main(String args[]) throws FileNotFoundException {
     System.out.println("Lancement du jeu ...");
 
-    File doc = new File("src/listeNomPoke.txt");
+    File doc = new File("listeNomPoke.txt");
     Scanner lecteur = new Scanner(doc);
 
     ArrayList<String> nomsPoke = new ArrayList<>();
