@@ -1,5 +1,6 @@
 import PokemonData.Pokemon;
 import PokemonData.Elements.*;
+import Partie.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -15,7 +16,10 @@ public class Main
     tortipouss.attaquer(tiplouf);
 
     System.out.println(tortipouss);
-    System.out.println(tiplouf);
+    System.out.println(tiplouf + "\n\n");
 
+    Joueur alice = new Joueur("Alice");
+    System.out.println(alice);
+    
   }
 }
