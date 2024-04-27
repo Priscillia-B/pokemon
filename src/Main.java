@@ -1,5 +1,6 @@
 import PokemonData.Pokemon;
 import PokemonData.Elements.*;
+import Partie.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -10,22 +11,15 @@ public class Main
   public static void main(String args[]) throws FileNotFoundException {
     System.out.println("Lancement du jeu ...");
 
-    File doc = new File("listeNomPoke.txt");
-    Scanner lecteur = new Scanner(doc);
-
-    ArrayList<String> nomsPoke = new ArrayList<>();
-    while(lecteur.hasNextLine())
-    {
-      nomsPoke.add(lecteur.nextLine());
-    }
-
     Pokemon tortipouss = new Pokemon("Tortipouss", 50, 30, new Terre());
     Pokemon tiplouf = new Pokemon("Tiplouf", 50, 30, new Eau());
     tortipouss.attaquer(tiplouf);
 
     System.out.println(tortipouss);
-    System.out.println(tiplouf);
-    System.out.println(nomsPoke);
+    System.out.println(tiplouf + "\n\n");
 
+    Joueur alice = new Joueur("Alice");
+    System.out.println(alice);
+    
   }
 }
