@@ -1,6 +1,8 @@
 package PokemonData;
 
 import PokemonData.Elements.*;
+import java.util.ArrayList;
+import java.util.Random;
 
 /*
 Classe d'un Pokémon contenant son nom, points de vie, attaque et Element afin d'interagir avec d'autres.
@@ -28,6 +30,25 @@ public class Pokemon {
         m_pv = vie;
         m_att = attaque;
         m_element = element;
+    }
+
+    /**
+     * Créé un nouveau Pokémon à partir de son nom, avec des stats aléatoires.
+     * @param nom : Nom du Pokémon
+     */
+    public Pokemon(String nom)
+    {
+        Random r = new Random();
+        ArrayList<Element> elements = new ArrayList <>();
+        elements.add(new Feu());
+        elements.add(new Eau());
+        elements.add(new Air());
+        elements.add(new Terre());
+
+        m_nom = nom;
+        m_pv = 100 + r.nextInt(11) * 10;
+        m_att = (r.nextInt(4) + 1) * 10;
+        m_element = elements.get(r.nextInt(elements.size()));
     }
 
     /**

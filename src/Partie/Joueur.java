@@ -1,4 +1,5 @@
 package Partie;
+
 import java.util.*;
 import PokemonData.Pokemon;
 import java.io.File;
@@ -7,12 +8,23 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import PokemonData.Elements.*;
 
+/*
+Classe d'un joueur contenant ses cartes dans son deck, main, et défausse, avec une gestion de leur initialisation et transfert de l'un à l'autre
+@member nom : Pseudonyme du joueur
+@member deck : liste de Pokemon dans le deck du joueur (commence à 21)
+@member enMain : liste de Pokemon dans la main du joueur, 5 max
+@member defausse : liste de Pokemon dans la defausse du joueur (après avoir été mis KO)
+ */
 public class Joueur {
     private String m_nom;
     private ArrayList<Pokemon> m_deck;
     private ArrayList<Pokemon> m_enMain;
     private ArrayList<Pokemon> m_defausse;
 
+    /**
+     * Créé un nouveau Joueur avec un pseudo, initialisation de ses Pokémon automatique
+     * @param nom : pseudo du joueur
+     */
     public Joueur(String nom)
     {
         m_nom = nom;
@@ -22,20 +34,18 @@ public class Joueur {
         pioche();
     }
 
+    /**
+     * Initialise le deck du joueur avec 21 Pokémon générés aléatoirement, liste des noms tirée depuis un fichier texte. Pas deux fois le même nom de Pokémon.
+     * @return liste de 21 Pokémon
+     */
     private ArrayList<Pokemon> creerDeck() 
     {
         ArrayList<String> nomsPoke = new ArrayList<>();
-        ArrayList<Element> elements = new ArrayList <>();
         ArrayList<Pokemon> deck = new ArrayList <>();
-
-        elements.add(new Feu());
-        elements.add(new Eau());
-        elements.add(new Air());
-        elements.add(new Terre());
 
         try 
         {
-            File doc = new File("../listeNomPoke.txt");
+            File doc = new File("listeNomPoke.txt");
             Scanner lecteur = new Scanner(doc);
 
             while(lecteur.hasNextLine())
@@ -45,32 +55,30 @@ public class Joueur {
 
             lecteur.close();
         }
-        catch (FileNotFoundException e) { }
+        catch (FileNotFoundException ignored) { }
 
-        Random r = new Random(); 
-        
-        
-        for(int i = 0; i < 21 ; i++)
-        {   
+        Random r = new Random();
+        for(int i = 0; i < 21 ; i++) {
             int nbr_poke = r.nextInt(nomsPoke.size());
-            int nbr_pv = r.nextInt(11);
-            int nbr_attaque = r.nextInt(4);
-            int nbr_element = r.nextInt(4);
 
-            deck.add(new Pokemon(nomsPoke.get(nbr_poke), 100 + nbr_pv * 10, 10 + nbr_attaque * 10, elements.get(nbr_element)));
+            deck.add(new Pokemon(nomsPoke.get(nbr_poke)));
             nomsPoke.remove(nbr_poke);
         }
 
         return deck;
     }
 
+    /**
+     * Fais "piocher" (transfert de Pokémon depuis le deck vers la main) jusqu'à ce qu'il ait 5 cartes en main
+     * @return le nombre de cartes piochées (0 si aucune carte)
+     */
     public int pioche()
     {
         int carte_piochees = 0;
-        while(m_enMain.size() < 5)
+        while(m_enMain.size() < 5 && !m_deck.isEmpty())
         {
-            m_enMain.add(m_deck.get(0));
-            m_deck.remove(0);
+            m_enMain.add(m_deck.getFirst());
+            m_deck.removeFirst();
             carte_piochees++;
         }
 
