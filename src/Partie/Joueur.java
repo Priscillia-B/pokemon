@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import PokemonData.Elements.*;
 
+
 /*
 Classe d'un joueur contenant ses cartes dans son deck, main, et défausse, avec une gestion de leur initialisation et transfert de l'un à l'autre
 @member nom : Pseudonyme du joueur
@@ -79,8 +80,8 @@ public class Joueur {
         int carte_piochees = 0;
         while(m_enMain.size() < 5 && !m_deck.isEmpty())
         {
-            m_enMain.add(m_deck.getFirst());
-            m_deck.removeFirst();
+            m_enMain.add(m_deck.get(0));
+            m_deck.remove(0);
             carte_piochees++;
         }
 
