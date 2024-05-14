@@ -65,7 +65,7 @@ public class Pokemon {
      * @param puissance : Puissance d'attaque de l'attaquant
      * @param element : Nom de l'élément contre lequel l'attaquant à un avantage.
      */
-    void recevoirAttaque(int puissance, String element)
+    private void recevoirAttaque(int puissance, String element)
     {
         m_pv -= puissance;
         if(element.equals(m_element.toString()))

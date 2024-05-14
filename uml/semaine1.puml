@@ -10,9 +10,10 @@ package PokemonData
         - m_att : Integer
         
         + <<Create>> Pokemon(nom : String, vie : Integer, attaque : Integer)
+        + <<Create>> Pokemon(nom : String)
         + attaquer(cible : Pokemon)
-        ~ recevoirAttaque(degats : Integer) : Boolean
-        ~ tombeKO()
+        - recevoirAttaque(puissance : Integer, element : String)
+        
     }
     
     package Elements
@@ -28,7 +29,7 @@ package PokemonData
             + getAvantage() : String
             + toString() : String
         }
-        
+    
         class Eau
         {
             + getAvantage() : String
@@ -58,10 +59,14 @@ package Partie
     }
 
     class Joueur
-    {
+    {   
+        - m_estRobot : Boolean
+        + <<Create>> Joueur(nom : String, estRoboy : Boolean)
+        + creerDeck() : Pokemon[*]
         + ajoutDefausse(carte : Pokemon)
-        + piocher()
-        + placerPokemon()
+        + pioche()
+        + afficherListePokemon(liste : Pokemon[*]) : String
+        + toString() : String
     }
   
 }
@@ -81,5 +86,6 @@ Joueur "*" o----> "0..5 \n - m_enMain" Pokemon : possède >
 Joueur "*" o----> "\t0..21 \n - m_defausse\n" Pokemon : possède >
 
 Joueur .----> Pokemon : <<uses>>
+Terrain "*" o--> "0..2 \n -m_joueur" Joueur : accueil > 
 
 @enduml
