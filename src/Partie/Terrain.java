@@ -22,7 +22,7 @@ public class Terrain {
         rempliTerrain(m_joueur2, m_pokeJ2);
     }
 
-    void rempliTerrain(Joueur joueur, ArrayList<Pokemon> pokeJoues)
+    private void rempliTerrainJoueur(Joueur joueur, ArrayList<Pokemon> pokeJoues)
     {
         if(!joueur.mainEstVide())
         {
@@ -50,6 +50,30 @@ public class Terrain {
                 }
             }
         }
+    }
 
+    private void rempliTerrainBot()
+
+    void rempliTerrain(Joueur joueur)
+    {
+        ArrayList<Pokemon> coteTerrain = null;
+        if(joueur == m_joueur1)
+        {
+            coteTerrain = m_pokeJ1;
+        } else if (joueur == m_joueur2) {
+            coteTerrain = m_pokeJ2;
+        }
+
+        if(!joueur.mainEstVide() && coteTerrain != null)
+        {
+            if(joueur.estRobot())
+            {
+                rempliTerrainBot(joueur, coteTerrain);
+            }
+            else
+            {
+                rempliTerrainJoueur(joueur, coteTerrain);
+            }
+        }
     }
 }
