@@ -35,9 +35,17 @@ public class Terrain {
                     System.out.println("Veuillez choisir quel Pokémon jouer avec son numéro :\n");
                     joueur.afficherMain();
                     Scanner nbr = new Scanner(System.in);
-                    Pokemon poke = joueur.jouePoke(nbr.nextInt());
-                    if(poke != null) {
+                    try {
+                        Pokemon poke = joueur.jouePoke(nbr.nextInt());
                         pokeJoues.add(poke);
+                    }
+                    catch (java.util.InputMismatchException e)
+                    {
+                        System.out.println("!! Veuillez entrer un nombre !!");
+                    }
+                    catch (java.lang.IndexOutOfBoundsException e)
+                    {
+                        System.out.println("Le numéro indiqué n'est pas valide");
                     }
                 }
             }

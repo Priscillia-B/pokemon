@@ -87,19 +87,19 @@ public class Joueur {
         return carte_piochees; 
     }
 
-    Pokemon jouePoke(int numero)
+    Pokemon jouePoke(int numero) throws java.lang.IndexOutOfBoundsException
     {
-        try
-        {
+
+
             Pokemon poke = m_enMain.get(numero-1);
             m_enMain.remove(numero-1);
             return poke;
-        }
-        catch (Exception e)
+
+        /*catch (java.lang.IndexOutOfBoundsException e)
         {
-            System.out.println(e.toString());
+            System.out.println("Le numéro indiqué n'est pas valide");
             return null;
-        }
+        }*/
     }
 
     public boolean mainEstVide()
