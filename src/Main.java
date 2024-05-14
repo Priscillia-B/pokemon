@@ -18,8 +18,7 @@ public class Main
     System.out.println(tortipouss);
     System.out.println(tiplouf + "\n\n");
 
-    Joueur alice = new Joueur("Alice");
-    System.out.println(alice);
+    Partie partie = new Partie("Samuel");
     
   }
 }

@@ -20,17 +20,19 @@ public class Joueur {
     private ArrayList<Pokemon> m_deck;
     private ArrayList<Pokemon> m_enMain;
     private ArrayList<Pokemon> m_defausse;
+    private final boolean m_estRobot;
 
     /**
      * Créé un nouveau Joueur avec un pseudo, initialisation de ses Pokémon automatique
      * @param nom : pseudo du joueur
      */
-    public Joueur(String nom)
+    public Joueur(String nom, boolean estRobot)
     {
         m_nom = nom;
         m_deck = creerDeck();
         m_enMain = new ArrayList<>();
         m_defausse = new ArrayList<>();
+        m_estRobot = estRobot;
         pioche();
     }
 
@@ -85,6 +87,30 @@ public class Joueur {
         return carte_piochees; 
     }
 
+    Pokemon jouePoke(int numero)
+    {
+        try
+        {
+            Pokemon poke = m_enMain.get(numero-1);
+            m_enMain.remove(numero-1);
+            return poke;
+        }
+        catch (Exception e)
+        {
+            System.out.println(e.toString());
+            return null;
+        }
+    }
+
+    public boolean mainEstVide()
+    {
+        return m_enMain.isEmpty();
+    }
+
+    public boolean estRobot()
+    {
+        return m_estRobot;
+    }
 
     
     // Fonctions de test
@@ -108,9 +134,11 @@ public class Joueur {
     
     public void afficherMain() 
     {
+        int num = 1;
         for (Pokemon pokemon : m_enMain) 
         {
-            System.out.println(pokemon);
+            System.out.println(num + " : " + pokemon);
+            num++;
         }
     }
 
