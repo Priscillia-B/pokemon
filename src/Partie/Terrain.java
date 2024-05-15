@@ -7,22 +7,14 @@ import java.util.Scanner;
 
 public class Terrain {
 
-    private Joueur m_joueur1;
-    private Joueur m_joueur2;
-    private ArrayList<Pokemon> m_pokeJ1;
-    private ArrayList<Pokemon> m_pokeJ2;
+    private ArrayList<Pokemon> m_poke;
 
-    public Terrain(Joueur j1, Joueur j2)
+    public Terrain()
     {
-        m_joueur1 = j1;
-        m_joueur2 = j2;
-        m_pokeJ1 = new ArrayList<>(3);
-        m_pokeJ2 = new ArrayList<>(3);
-        rempliTerrain(m_joueur1);
-        rempliTerrain(m_joueur2);
+        m_poke = new ArrayList<>(3);
     }
 
-    private void rempliTerrainJoueur(Joueur joueur, ArrayList<Pokemon> pokeJoues)
+    void rempliTerrainJoueur(Joueur joueur, ArrayList<Pokemon> pokeJoues)
     {
         while(pokeJoues.size() < 3 && !joueur.mainEstVide())
         {
@@ -40,11 +32,11 @@ public class Terrain {
         }
     }
 
-    private void rempliTerrainBot(Joueur joueur, ArrayList<Pokemon> pokeJoues)
+    void rempliTerrainBot(Joueur joueur)
     {
-        while(pokeJoues.size() < 3 && !joueur.mainEstVide())
+        while(m_poke.size() < 3 && !joueur.mainEstVide())
         {
-            pokeJoues.add(joueur.jouePoke(1));
+            m_poke.add(joueur.jouePoke(1));
         }
     }
 
@@ -55,7 +47,7 @@ public class Terrain {
         {
             coteTerrain = m_pokeJ1;
         } else if (joueur == m_joueur2) {
-            coteTerrain = m_pokeJ2;
+            coteTerrain = m_poke;
         }
 
         if(coteTerrain != null)

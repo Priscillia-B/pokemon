@@ -21,6 +21,7 @@ public class Joueur {
     private ArrayList<Pokemon> m_deck;
     private ArrayList<Pokemon> m_enMain;
     private ArrayList<Pokemon> m_defausse;
+    private Terrain m_pokeEnJeu;
     private final boolean m_estRobot;
 
     /**
@@ -33,6 +34,7 @@ public class Joueur {
         m_deck = creerDeck();
         m_enMain = new ArrayList<>();
         m_defausse = new ArrayList<>();
+        m_pokeEnJeu = new Terrain();
         m_estRobot = estRobot;
         pioche();
     }
@@ -88,11 +90,19 @@ public class Joueur {
         return carte_piochees; 
     }
 
-    Pokemon jouePoke(int numero) throws java.lang.IndexOutOfBoundsException
+    int RemplirTerrain()
     {
 
+    }
 
-            Pokemon poke = m_enMain.get(numero-1);
+    Pokemon jouePoke(int numero) throws java.lang.IndexOutOfBoundsException
+    {
+        if(m_estRobot)
+        {
+            m_pokeEnJeu.rempliTerrainBot(this);
+        }
+
+            /*Pokemon poke = m_enMain.get(numero-1);
             m_enMain.remove(numero-1);
             return poke;
 
