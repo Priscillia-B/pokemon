@@ -1,4 +1,4 @@
-package Partie;
+package Partie.Joueur;
 
 import java.util.*;
 import PokemonData.Pokemon;
@@ -18,8 +18,8 @@ Classe d'un joueur contenant ses cartes dans son deck, main, et défausse, avec 
  */
 public class Joueur {
     private String m_nom;
-    private ArrayList<Pokemon> m_deck;
-    private ArrayList<Pokemon> m_enMain;
+    private Deck m_deck;
+    private MainJoueur m_enMain;
     private ArrayList<Pokemon> m_defausse;
     private Terrain m_pokeEnJeu;
     private final boolean m_estRobot;
@@ -28,11 +28,11 @@ public class Joueur {
      * Créé un nouveau Joueur avec un pseudo, initialisation de ses Pokémon automatique
      * @param nom : pseudo du joueur
      */
-    public Joueur(String nom, boolean estRobot)
+    public Joueur(String nom, boolean estRobot, int nbrCartesInit)
     {
         m_nom = nom;
-        m_deck = creerDeck();
-        m_enMain = new ArrayList<>();
+        m_deck = new Deck(nbrCartesInit);
+        m_enMain = new MainJoueur();
         m_defausse = new ArrayList<>();
         m_pokeEnJeu = new Terrain();
         m_estRobot = estRobot;
@@ -81,25 +81,23 @@ public class Joueur {
     public int pioche()
     {
         int carte_piochees = 0;
-        while(m_enMain.size() < 5 && !m_deck.isEmpty())
+        while(!m_enMain.estPleine() && !m_deck.estVide())
         {
-            m_enMain.add(m_deck.get(0));
-            m_deck.remove(0);
+            m_enMain.ajoutCarte(m_deck.pioche());
             carte_piochees++;
         }
 
         return carte_piochees; 
     }
 
-    int remplirTerrain()
+    public int remplirTerrain()
     {
         int nbrPokePoses = 0;
-        while(m_pokeEnJeu.getNbrPoke() < 3 && !mainEstVide())
+        while(m_pokeEnJeu.getNbrPoke() < 3 && !m_enMain.estVide())
         {
             if(estRobot())
             {
-                m_pokeEnJeu.ajoutPoke(m_enMain.get(0));
-                m_enMain.remove(0);
+                m_pokeEnJeu.ajoutPoke(m_enMain.poseCarte(0));
                 nbrPokePoses++;
             }
             else
@@ -107,8 +105,7 @@ public class Joueur {
 
                 try {
                     int carteAJouer = choixPokePoser();
-                    m_pokeEnJeu.ajoutPoke(m_enMain.get(carteAJouer));
-                    m_enMain.remove(carteAJouer);
+                    m_pokeEnJeu.ajoutPoke(m_enMain.poseCarte(carteAJouer));
                     nbrPokePoses++;
                 }
                 catch (java.lang.IndexOutOfBoundsException e) {
@@ -125,16 +122,16 @@ public class Joueur {
     private int choixPokePoser() throws java.util.InputMismatchException
     {
         System.out.println("Veuillez choisir quel Pokémon jouer avec son numéro :\n");
-        afficherMain();
+        m_enMain.toString();
         Scanner nbr = new Scanner(System.in);
 
         return nbr.nextInt()-1;
     }
 
-    public boolean mainEstVide()
+    /*public boolean mainEstVide()
     {
         return m_enMain.isEmpty();
-    }
+    }*/
 
     public boolean estRobot()
     {
@@ -143,7 +140,7 @@ public class Joueur {
 
     
     
-    public ArrayList<Pokemon> getDeck() 
+    /*public ArrayList<Pokemon> getDeck()
     { 
         return m_deck; 
     } 
@@ -153,12 +150,9 @@ public class Joueur {
         return m_enMain; 
     }
 
-    public void afficherDeck() 
+    public void afficherDeck()
     {
-        for (Pokemon pokemon : m_deck) 
-        {
-            System.out.println(pokemon);
-        }
+        System.out.println(m_deck);
     }
     
     public void afficherMain() 
@@ -184,13 +178,13 @@ public class Joueur {
             result += pokemon + "\n";
         }
         return result;
-    } 
+    }
 
     @Override
     public String toString()
     {
         return "Nom du joueur : " + m_nom + "\n\nDeck : \n" + afficherListePokemon(m_deck) + "\n\nEn main : \n" + afficherListePokemon(m_enMain) + "\n\nLa défausse : \n" + afficherListePokemon(m_defausse);
-    }
+    }*/
 }
 
 

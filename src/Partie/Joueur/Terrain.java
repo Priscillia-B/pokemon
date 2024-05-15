@@ -1,4 +1,4 @@
-package Partie;
+package Partie.Joueur;
 
 import PokemonData.Pokemon;
 

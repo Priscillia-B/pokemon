@@ -1,6 +1,6 @@
 package Partie;
 
-import PokemonData.Elements.Terre;
+import Partie.Joueur.Joueur;
 
 import java.util.Scanner;
 
@@ -8,7 +8,6 @@ public class Partie {
 
     private Joueur m_joueur1;
     private Joueur m_joueur2;
-    private Terrain m_terrain;
 
     public Partie()
     {
