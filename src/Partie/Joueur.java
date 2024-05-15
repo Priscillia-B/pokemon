@@ -114,7 +114,7 @@ public class Joueur {
     }
 
     
-    /*Fonctions de test
+    
     public ArrayList<Pokemon> getDeck() 
     { 
         return m_deck; 
@@ -142,7 +142,7 @@ public class Joueur {
             num++;
         }
     }
-    */
+    
     
     private String afficherListePokemon(ArrayList<Pokemon> liste) 
     {
