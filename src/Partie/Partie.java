@@ -22,5 +22,8 @@ public class Partie {
     {
         m_joueur1 = new Joueur(nomJoueur, false);
         m_joueur2 = new Joueur("IAn", true);
+
+        m_joueur1.afficherTerrain();
+        m_joueur2.afficherTerrain();
     }
 }

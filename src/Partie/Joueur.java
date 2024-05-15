@@ -37,6 +37,7 @@ public class Joueur {
         m_pokeEnJeu = new Terrain();
         m_estRobot = estRobot;
         pioche();
+        remplirTerrain();
     }
 
     /**
@@ -90,27 +91,44 @@ public class Joueur {
         return carte_piochees; 
     }
 
-    int RemplirTerrain()
+    int remplirTerrain()
     {
+        int nbrPokePoses = 0;
+        while(m_pokeEnJeu.getNbrPoke() < 3 && !mainEstVide())
+        {
+            if(estRobot())
+            {
+                m_pokeEnJeu.ajoutPoke(m_enMain.get(0));
+                m_enMain.remove(0);
+                nbrPokePoses++;
+            }
+            else
+            {
 
+                try {
+                    int carteAJouer = choixPokePoser();
+                    m_pokeEnJeu.ajoutPoke(m_enMain.get(carteAJouer));
+                    m_enMain.remove(carteAJouer);
+                    nbrPokePoses++;
+                }
+                catch (java.lang.IndexOutOfBoundsException e) {
+                    System.out.println("Le numéro indiqué n'est pas valide");
+                }
+                catch (java.util.InputMismatchException e) {
+                System.out.println("!! Veuillez entrer un nombre !!");
+                }
+            }
+        }
+        return nbrPokePoses;
     }
 
-    Pokemon jouePoke(int numero) throws java.lang.IndexOutOfBoundsException
+    private int choixPokePoser() throws java.util.InputMismatchException
     {
-        if(m_estRobot)
-        {
-            m_pokeEnJeu.rempliTerrainBot(this);
-        }
+        System.out.println("Veuillez choisir quel Pokémon jouer avec son numéro :\n");
+        afficherMain();
+        Scanner nbr = new Scanner(System.in);
 
-            /*Pokemon poke = m_enMain.get(numero-1);
-            m_enMain.remove(numero-1);
-            return poke;
-
-        /*catch (java.lang.IndexOutOfBoundsException e)
-        {
-            System.out.println("Le numéro indiqué n'est pas valide");
-            return null;
-        }*/
+        return nbr.nextInt()-1;
     }
 
     public boolean mainEstVide()
@@ -152,7 +170,11 @@ public class Joueur {
             num++;
         }
     }
-    
+
+    public void afficherTerrain()
+    {
+        System.out.println(m_pokeEnJeu.toString());
+    }
     
     private String afficherListePokemon(ArrayList<Pokemon> liste) 
     {
