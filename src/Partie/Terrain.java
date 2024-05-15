@@ -18,41 +18,35 @@ public class Terrain {
         m_joueur2 = j2;
         m_pokeJ1 = new ArrayList<>(3);
         m_pokeJ2 = new ArrayList<>(3);
-        rempliTerrain(m_joueur1, m_pokeJ1);
-        rempliTerrain(m_joueur2, m_pokeJ2);
+        rempliTerrain(m_joueur1);
+        rempliTerrain(m_joueur2);
     }
 
     private void rempliTerrainJoueur(Joueur joueur, ArrayList<Pokemon> pokeJoues)
     {
-        if(!joueur.mainEstVide())
+        while(pokeJoues.size() < 3 && !joueur.mainEstVide())
         {
-            while(pokeJoues.size() < 3)
-            {
-                if(joueur.estRobot()) {
-                    pokeJoues.add(joueur.jouePoke(1));
-                }
-                else {
-                    System.out.println("Veuillez choisir quel Pokémon jouer avec son numéro :\n");
-                    joueur.afficherMain();
-                    Scanner nbr = new Scanner(System.in);
-                    try {
-                        Pokemon poke = joueur.jouePoke(nbr.nextInt());
-                        pokeJoues.add(poke);
-                    }
-                    catch (java.util.InputMismatchException e)
-                    {
-                        System.out.println("!! Veuillez entrer un nombre !!");
-                    }
-                    catch (java.lang.IndexOutOfBoundsException e)
-                    {
-                        System.out.println("Le numéro indiqué n'est pas valide");
-                    }
-                }
+            System.out.println("Veuillez choisir quel Pokémon jouer avec son numéro :\n");
+            joueur.afficherMain();
+            Scanner nbr = new Scanner(System.in);
+            try {
+                Pokemon poke = joueur.jouePoke(nbr.nextInt());
+                pokeJoues.add(poke);
+            } catch (java.util.InputMismatchException e) {
+                System.out.println("!! Veuillez entrer un nombre !!");
+            } catch (java.lang.IndexOutOfBoundsException e) {
+                System.out.println("Le numéro indiqué n'est pas valide");
             }
         }
     }
 
-    private void rempliTerrainBot()
+    private void rempliTerrainBot(Joueur joueur, ArrayList<Pokemon> pokeJoues)
+    {
+        while(pokeJoues.size() < 3 && !joueur.mainEstVide())
+        {
+            pokeJoues.add(joueur.jouePoke(1));
+        }
+    }
 
     void rempliTerrain(Joueur joueur)
     {
@@ -64,7 +58,7 @@ public class Terrain {
             coteTerrain = m_pokeJ2;
         }
 
-        if(!joueur.mainEstVide() && coteTerrain != null)
+        if(coteTerrain != null)
         {
             if(joueur.estRobot())
             {
