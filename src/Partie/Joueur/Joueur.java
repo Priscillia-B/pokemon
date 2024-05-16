@@ -6,7 +6,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
-import PokemonData.Elements.*;
 
 
 /*
@@ -122,32 +121,43 @@ public class Joueur {
     private int choixPokePoser() throws java.util.InputMismatchException
     {
         System.out.println("Veuillez choisir quel Pokémon jouer avec son numéro :\n");
+        afficherMain();
         m_enMain.toString();
         Scanner nbr = new Scanner(System.in);
 
         return nbr.nextInt()-1;
     }
 
-    /*public boolean mainEstVide()
+    /**
+     * Fonction qui va chercher l'attaquant et la cible dans le Terrain des Joueurs en fonction du numéro, puis lance une attaque
+     * Doit aussi récupérer si l'ennemi a été mis KO, et lance la méthode "pokemonKO" si oui
+     * @param ennemi : Joueur ennemi qui va se prendre l'attaque
+     * @param numAttaquant : numéro entre 0 et 2 correspondant au numéro du Pokémon attaquant sur le terrain
+     * @param numCible : pareil, mais pour le Pokémon qui se fait attaquer
+     */
+    public void attaquer(Joueur ennemi, int numAttaquant, int numCible)
     {
-        return m_enMain.isEmpty();
-    }*/
+
+    }
+
+    /**
+     * Permet de récupérer un Pokémon sur le terrain du joueur (pour l'attaquer par exemple)
+     * @param num
+     * @return
+     */
+    public Pokemon getPokeSurTerrain(int num)
+    {
+        return m_pokeEnJeu.getPoke(num);
+    }
+
+    public boolean mainEstVide()
+    {
+        return m_enMain.estVide();
+    }
 
     public boolean estRobot()
     {
         return m_estRobot;
-    }
-
-    
-    
-    /*public ArrayList<Pokemon> getDeck()
-    { 
-        return m_deck; 
-    } 
-    
-    public ArrayList<Pokemon> getMain() 
-    { 
-        return m_enMain; 
     }
 
     public void afficherDeck()
@@ -157,34 +167,25 @@ public class Joueur {
     
     public void afficherMain() 
     {
-        int num = 1;
-        for (Pokemon pokemon : m_enMain) 
-        {
-            System.out.println(num + " : " + pokemon);
-            num++;
-        }
+        System.out.println(m_enMain);
     }
 
     public void afficherTerrain()
     {
-        System.out.println(m_pokeEnJeu.toString());
+        System.out.println(m_pokeEnJeu);
     }
-    
-    private String afficherListePokemon(ArrayList<Pokemon> liste) 
+
+    public void afficherDefausse()
     {
-        String result = "";
-        for (Pokemon pokemon : liste) 
-        {
-            result += pokemon + "\n";
-        }
-        return result;
+        System.out.println(m_defausse);
     }
 
     @Override
     public String toString()
     {
-        return "Nom du joueur : " + m_nom + "\n\nDeck : \n" + afficherListePokemon(m_deck) + "\n\nEn main : \n" + afficherListePokemon(m_enMain) + "\n\nLa défausse : \n" + afficherListePokemon(m_defausse);
-    }*/
+        return "Faire les toString des différentes classes d'abord";
+        //return "Nom du joueur : " + m_nom + "\n\nDeck : \n" + afficherDeck() + "\n\nEn main : \n" + afficherMain() + "\n\nLa défausse : \n" + afficherDefausse();
+    }
 }
 
 

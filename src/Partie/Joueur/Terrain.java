@@ -24,6 +24,13 @@ public class Terrain {
         m_poke.add(poke);
     }
 
+    Pokemon pokeKO(int num)
+    {
+        Pokemon poke = m_poke.get(num);
+        m_poke.remove(num);
+        return poke;
+    }
+
     @Override
     public String toString() {
         String terrain = "Terrain :";
@@ -32,5 +39,10 @@ public class Terrain {
             terrain += ("\n" + poke);
         }
         return terrain;
+    }
+
+    public Pokemon getPoke(int num)
+    {
+        return m_poke.get(num);
     }
 }

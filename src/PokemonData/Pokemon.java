@@ -53,25 +53,29 @@ public class Pokemon {
 
     /**
      * Permet d'attaquer un autre Pokémon pour baisser ses PV
+     *
      * @param cible : Pokémon à attaquer
+     * @return true si la cible a été mise KO
      */
-    public void attaquer(Pokemon cible)
+    public boolean attaquer(Pokemon cible)
     {
-        cible.recevoirAttaque(m_att, m_element.getAvantage());
+        return cible.recevoirAttaque(m_att, m_element.getAvantage());
     }
 
     /**
      * S'active quand un autre Pokémon attaque celui-ci pour mettre à jour ses PV en fonction des avantages d'éléments
      * @param puissance : Puissance d'attaque de l'attaquant
      * @param element : Nom de l'élément contre lequel l'attaquant à un avantage.
+     * @return true si le Pokémon a été mis KO
      */
-    private void recevoirAttaque(int puissance, String element)
+    private boolean recevoirAttaque(int puissance, String element)
     {
         m_pv -= puissance;
         if(element.equals(m_element.toString()))
         {
             m_pv -= 10;
         }
+        return m_pv <= 0;
     }
 
     /**

@@ -33,4 +33,21 @@ public class MainJoueur {
     {
         return m_main.isEmpty();
     }
+
+    @Override
+    public String toString() {
+        if(estVide())
+        {
+            return "La main est vide.";
+        }
+        else
+        {
+            String main = "";
+            for(Pokemon poke : m_main)
+            {
+                main += poke.toString() + "\n";
+            }
+            return main;
+        }
+    }
 }

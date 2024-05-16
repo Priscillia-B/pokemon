@@ -56,4 +56,10 @@ public class Deck {
     {
         return m_deck.isEmpty();
     }
+
+    @Override
+    public String toString()
+    {
+        return "";
+    }
 }
