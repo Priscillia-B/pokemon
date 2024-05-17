@@ -11,4 +11,5 @@ public abstract class Joueur {
     public abstract int pioche();
     public abstract void afficherMain();
     public abstract void attaquer(Joueur ennemi);
+    public abstract void getTerrain();
 }

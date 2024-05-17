@@ -56,7 +56,7 @@ public class Terrain {
             for(int i = 0; i < 3 ; i++)
             {
                 System.out.print("〰️");
-            }
+            }1
             System.out.print("\t\t");
         }
         System.out.println();

@@ -97,6 +97,11 @@ public class JRobot extends Joueur {
         System.out.println(m_defausse);
     }
 
+    public Terrain getTerrain()
+    {
+        return m_pokeEnJeu;
+    }
+    
     @Override
     public String getNom()
     {
