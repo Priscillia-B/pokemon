@@ -47,7 +47,7 @@ public class JRobot extends Joueur {
     }
 
     @Override
-    public void attaquer(Joueur ennemi, int numAttaquant, int numCible) {
+    public void attaquer(Joueur ennemi) {
 
     }
 

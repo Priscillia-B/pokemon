@@ -1,10 +1,7 @@
 package Partie.Joueur;
 
-import java.util.*;
 import PokemonData.Pokemon;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.ArrayList;
+
 import java.util.Scanner;
 
 
@@ -86,30 +83,40 @@ public class JHumain extends Joueur {
      * Fonction qui va chercher l'attaquant et la cible dans le Terrain des Joueurs en fonction du numéro, puis lance une attaque
      * Doit aussi récupérer si l'ennemi a été mis KO, et lance la méthode "pokemonKO" si oui
      * @param ennemi : Joueur ennemi qui va se prendre l'attaque
-     * @param numAttaquant : numéro entre 0 et 2 correspondant au numéro du Pokémon attaquant sur le terrain
-     * @param numCible : pareil, mais pour le Pokémon qui se fait attaquer
      */
-    @Override
-    public void attaquer(Joueur ennemi, int numAttaquant, int numCible)
+    public void attaquer(Joueur ennemi)
     {
-        Pokemon attaquant = getPokeSurTerrain(numAttaquant);
-        Pokemon cible = ennemi.getPokeSurTerrain(numCible);
-
-        attaquant.attaquer(cible);
-
-        if(cible.estKO())
+        for(int i = 0; i < m_pokeEnJeu.getNbrPoke(); i++)
         {
-            ennemi.pokeKO(numCible);
+            Pokemon attaquant = getPokeSurTerrain(i);
+            int numCible = determinerCible(attaquant);
+            Pokemon cible = getPokeSurTerrain(numCible);
+
+            attaquant.attaquer(cible);
+
+            if(cible.estKO())
+            {
+                ennemi.pokeKO(numCible);
+            }
+            else System.out.println("Pokemon en vie");
         }
 
-        else System.out.println("Pokemon en vie");
+        /*int etat = 7;
+        int numAttaquant = choisirAttaquant(etat);
+        int numCible = choisirCible();
+        Pokemon attaquant = getPokeSurTerrain(numAttaquant);
+        Pokemon cible = ennemi.getPokeSurTerrain(numCible);*/
     }
 
+    private int determinerCible(Pokemon attaquant)
+    {
+        return 0;
+    }
 
     /**
      * Permet de récupérer un Pokémon sur le terrain du joueur (pour l'attaquer par exemple)
      * @param num
-     * @return
+     * @return Pokémon sélectionné
      */
     @Override
     public Pokemon getPokeSurTerrain(int num)
