@@ -2,6 +2,8 @@ package Partie.Joueur;
 
 import PokemonData.Pokemon;
 
+import java.util.Random;
+
 public class JRobot extends Joueur {
     private String m_nom;
     private Deck m_deck;
@@ -48,10 +50,10 @@ public class JRobot extends Joueur {
 
     @Override
     public void attaquer(Joueur ennemi) {
-        for(int i = 0; i < m_pokeEnJeu.getNbrPoke(); i++)
+        for(int i = 0; i < getNbrPokeTerrain(); i++)
         {
             Pokemon attaquant = getPokeSurTerrain(i);
-            int numCible = determinerCible(attaquant, ennemi);
+            int numCible = determinerCible(attaquant);
             Pokemon cible = getPokeSurTerrain(numCible);
 
             attaquant.attaquer(cible);
@@ -64,10 +66,31 @@ public class JRobot extends Joueur {
         }
     }
 
-    private int determinerCible(Pokemon attaquant, Joueur ennemi)
+    protected int determinerCible(Pokemon attaquant)
     {
-        int cible = 0;
-        for(int i = 0; i < ennemi.)
+        int avantageCible = -20;
+        int vieCible = 1000;
+        Pokemon cible;
+        int numCible = -1;
+        for(int i = 0; i < getNbrPokeTerrain(); i++)
+        {
+            Pokemon ciblePotentielle = m_pokeEnJeu.getPoke(i);
+            int avantagePotentiel = attaquant.avantage(ciblePotentielle);
+            Random rnd = new Random();
+            if(avantagePotentiel > avantageCible || (avantagePotentiel == avantageCible && ciblePotentielle.getPV() < vieCible))
+            {
+                cible = ciblePotentielle;
+                avantageCible = avantagePotentiel;
+                vieCible = ciblePotentielle.getPV();
+                numCible = i;
+            }
+            else if (avantagePotentiel == avantageCible && ciblePotentielle.getPV() == vieCible && rnd.nextBoolean()) {
+                cible = ciblePotentielle;
+                numCible = i;
+            }
+        }
+
+        return numCible;
     }
 
     /**
@@ -120,7 +143,12 @@ public class JRobot extends Joueur {
     {
         return m_pokeEnJeu;
     }
-    
+
+    @Override
+    public int getNbrPokeTerrain() {
+        return m_pokeEnJeu.getNbrPoke();
+    }
+
     @Override
     public String getNom()
     {

@@ -11,5 +11,7 @@ public abstract class Joueur {
     public abstract int pioche();
     public abstract void afficherMain();
     public abstract void attaquer(Joueur ennemi);
-    public abstract void getTerrain();
+    public abstract Terrain getTerrain();
+    public abstract int getNbrPokeTerrain();
+    protected abstract int determinerCible(Pokemon attaquant);
 }

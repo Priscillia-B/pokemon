@@ -2,6 +2,7 @@ package Partie.Joueur;
 
 import PokemonData.Pokemon;
 
+import java.util.Random;
 import java.util.Scanner;
 
 
@@ -95,6 +96,33 @@ public class JHumain extends Joueur {
         Pokemon cible = ennemi.getPokeSurTerrain(numCible);*/
     }
 
+    protected int determinerCible(Pokemon attaquant)
+    {
+        int avantageCible = -20;
+        int vieCible = 1000;
+        Pokemon cible;
+        int numCible = -1;
+        for(int i = 0; i < getNbrPokeTerrain(); i++)
+        {
+            Pokemon ciblePotentielle = m_pokeEnJeu.getPoke(i);
+            int avantagePotentiel = attaquant.avantage(ciblePotentielle);
+            Random rnd = new Random();
+            if(avantagePotentiel > avantageCible || (avantagePotentiel == avantageCible && ciblePotentielle.getPV() < vieCible))
+            {
+                cible = ciblePotentielle;
+                avantageCible = avantagePotentiel;
+                vieCible = ciblePotentielle.getPV();
+                numCible = i;
+            }
+            else if (avantagePotentiel == avantageCible && ciblePotentielle.getPV() == vieCible && rnd.nextBoolean()) {
+                cible = ciblePotentielle;
+                numCible = i;
+            }
+        }
+
+        return numCible;
+    }
+
     /**
      * Permet de récupérer un Pokémon sur le terrain du joueur (pour l'attaquer par exemple)
      * @param num
@@ -150,6 +178,11 @@ public class JHumain extends Joueur {
     public Terrain getTerrain()
     {
         return m_pokeEnJeu;
+    }
+
+    @Override
+    public int getNbrPokeTerrain() {
+        return m_pokeEnJeu.getNbrPoke();
     }
 
     @Override
