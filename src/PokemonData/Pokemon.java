@@ -100,7 +100,17 @@ public class Pokemon {
 
     public int avantage(Pokemon cible)
     {
-        if(m_element.toString() ==);
+        if(getElement().equals(cible.m_element.getAvantage()))
+        {
+            return 10;
+        }
+        else if(getElement().equals(cible.m_element.getDesavantage()))
+        {
+            return -10;
+        }
+        else {
+            return 0;
+        }
     }
 
     /**

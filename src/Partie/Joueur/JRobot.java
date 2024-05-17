@@ -48,7 +48,26 @@ public class JRobot extends Joueur {
 
     @Override
     public void attaquer(Joueur ennemi) {
+        for(int i = 0; i < m_pokeEnJeu.getNbrPoke(); i++)
+        {
+            Pokemon attaquant = getPokeSurTerrain(i);
+            int numCible = determinerCible(attaquant, ennemi);
+            Pokemon cible = getPokeSurTerrain(numCible);
 
+            attaquant.attaquer(cible);
+
+            if(cible.estKO())
+            {
+                ennemi.pokeKO(numCible);
+            }
+            else System.out.println("Pokemon en vie");
+        }
+    }
+
+    private int determinerCible(Pokemon attaquant, Joueur ennemi)
+    {
+        int cible = 0;
+        for(int i = 0; i < ennemi.)
     }
 
     /**

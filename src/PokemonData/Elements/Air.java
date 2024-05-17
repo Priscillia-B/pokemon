@@ -14,6 +14,11 @@ public class Air extends Element{
         return "Terre";
     }
 
+    @Override
+    public String getDesavantage() {
+        return "Feu";
+    }
+
     /**
      * Permet de récupérer le nom de cet élément
      * @return : Nom de l'élément

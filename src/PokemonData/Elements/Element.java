@@ -9,6 +9,9 @@ public abstract class Element {
      * @return : Nom de l'élément faible
      */
     public abstract String getAvantage();
+
+    public abstract String getDesavantage();
+
     /**
      * Permet de récupérer le nom de cet élément
      * @return : Nom de l'élément

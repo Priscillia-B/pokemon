@@ -14,6 +14,11 @@ public class Eau extends Element{
         return "Feu";
     }
 
+    @Override
+    public String getDesavantage() {
+        return "Terre";
+    }
+
     /**
      * Permet de récupérer le nom de cet élément
      * @return : Nom de l'élément

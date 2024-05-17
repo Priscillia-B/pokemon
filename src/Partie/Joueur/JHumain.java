@@ -86,31 +86,13 @@ public class JHumain extends Joueur {
      */
     public void attaquer(Joueur ennemi)
     {
-        for(int i = 0; i < m_pokeEnJeu.getNbrPoke(); i++)
-        {
-            Pokemon attaquant = getPokeSurTerrain(i);
-            int numCible = determinerCible(attaquant);
-            Pokemon cible = getPokeSurTerrain(numCible);
 
-            attaquant.attaquer(cible);
-
-            if(cible.estKO())
-            {
-                ennemi.pokeKO(numCible);
-            }
-            else System.out.println("Pokemon en vie");
-        }
 
         /*int etat = 7;
         int numAttaquant = choisirAttaquant(etat);
         int numCible = choisirCible();
         Pokemon attaquant = getPokeSurTerrain(numAttaquant);
         Pokemon cible = ennemi.getPokeSurTerrain(numCible);*/
-    }
-
-    private int determinerCible(Pokemon attaquant)
-    {
-        return 0;
     }
 
     /**
