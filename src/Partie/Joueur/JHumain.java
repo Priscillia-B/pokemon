@@ -19,7 +19,7 @@ public class JHumain extends Joueur {
     private String m_nom;
     private Deck m_deck;
     private MainJoueur m_enMain;
-    private ArrayList<Pokemon> m_defausse;
+    private Defausse m_defausse;
     private Terrain m_pokeEnJeu;
     private final boolean m_estRobot;
 
@@ -32,7 +32,7 @@ public class JHumain extends Joueur {
         m_nom = nom;
         m_deck = new Deck(nbrCartesInit);
         m_enMain = new MainJoueur();
-        m_defausse = new ArrayList<>();
+        m_defausse = new Defausse();
         m_pokeEnJeu = new Terrain();
         m_estRobot = estRobot;
         pioche();
@@ -43,12 +43,12 @@ public class JHumain extends Joueur {
      * Initialise le deck du joueur avec 21 Pokémon générés aléatoirement, liste des noms tirée depuis un fichier texte. Pas deux fois le même nom de Pokémon.
      * @return liste de 21 Pokémon
      */
-    private ArrayList<Pokemon> creerDeck() 
+    private ArrayList<Pokemon> creerDeck()
     {
         ArrayList<String> nomsPoke = new ArrayList<>();
         ArrayList<Pokemon> deck = new ArrayList <>();
 
-        try 
+        try
         {
             File doc = new File("listeNomPoke.txt");
             Scanner lecteur = new Scanner(doc);
@@ -86,7 +86,7 @@ public class JHumain extends Joueur {
             carte_piochees++;
         }
 
-        return carte_piochees; 
+        return carte_piochees;
     }
 
     public int remplirTerrain()
@@ -123,10 +123,20 @@ public class JHumain extends Joueur {
      * @param numAttaquant : numéro entre 0 et 2 correspondant au numéro du Pokémon attaquant sur le terrain
      * @param numCible : pareil, mais pour le Pokémon qui se fait attaquer
      */
-    public void attaquer(JHumain ennemi, int numAttaquant, int numCible)
+    public void attaquer(Joueur ennemi, int numAttaquant, int numCible)
     {
+        boolean attaqueKO;
 
+        attaqueKO = getPokeSurTerrain(numAttaquant).attaquer(ennemi.getPokeSurTerrain(numCible));
+
+        if(attaqueKO)
+        {
+            ennemi.pokeKO(numCible);
+        }
+
+        else System.out.println("Pokemon en vie");
     }
+
 
     /**
      * Permet de récupérer un Pokémon sur le terrain du joueur (pour l'attaquer par exemple)
@@ -136,6 +146,14 @@ public class JHumain extends Joueur {
     public Pokemon getPokeSurTerrain(int num)
     {
         return m_pokeEnJeu.getPoke(num);
+    }
+
+    void pokeKO(int num)
+    {
+        Pokemon poke = m_pokeEnJeu.pokeKO(num);
+
+        m_defausse.ajouterCarte(poke);
+        System.out.println("Pokemon envoyé dans la défausse ! ");
     }
 
     public boolean mainEstVide()
@@ -152,8 +170,8 @@ public class JHumain extends Joueur {
     {
         System.out.println(m_deck);
     }
-    
-    public void afficherMain() 
+
+    public void afficherMain()
     {
         System.out.println(m_enMain);
     }
@@ -180,6 +198,3 @@ public class JHumain extends Joueur {
         //return "Nom du joueur : " + m_nom + "\n\nDeck : \n" + afficherDeck() + "\n\nEn main : \n" + afficherMain() + "\n\nLa défausse : \n" + afficherDefausse();
     }
 }
-
-
-

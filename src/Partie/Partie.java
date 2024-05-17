@@ -61,6 +61,7 @@ public class Partie {
             m_joueur1.pioche();
             m_joueur1.remplirTerrain();
 
+            estEnCours = false;
         }
     }
 
