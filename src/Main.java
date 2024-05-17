@@ -1,6 +1,7 @@
 import PokemonData.Pokemon;
 import PokemonData.Elements.*;
 import Partie.*;
+import Partie.Joueur.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -19,6 +20,5 @@ public class Main
     System.out.println(tiplouf + "\n\n");
 
     Partie partie = new Partie("Samuel");
-    
   }
 }

@@ -19,7 +19,7 @@ public class Joueur {
     private String m_nom;
     private Deck m_deck;
     private MainJoueur m_enMain;
-    private ArrayList<Pokemon> m_defausse;
+    private Defausse m_defausse;
     private Terrain m_pokeEnJeu;
     private final boolean m_estRobot;
 
@@ -32,7 +32,7 @@ public class Joueur {
         m_nom = nom;
         m_deck = new Deck(nbrCartesInit);
         m_enMain = new MainJoueur();
-        m_defausse = new ArrayList<>();
+        m_defausse = new Defausse();
         m_pokeEnJeu = new Terrain();
         m_estRobot = estRobot;
         pioche();
@@ -136,9 +136,21 @@ public class Joueur {
      * @param numCible : pareil, mais pour le Pokémon qui se fait attaquer
      */
     public void attaquer(Joueur ennemi, int numAttaquant, int numCible)
-    {
+    {   
+        boolean attaqueKO;
 
-    }
+        attaqueKO = m_pokeEnJeu.getPoke(numAttaquant).attaquer(ennemi.m_pokeEnJeu.getPoke(numCible));
+
+        if(attaqueKO) 
+        {   
+            Pokemon poke = ennemi.m_pokeEnJeu.pokeKO(numCible); 
+
+            ennemi.m_defausse.ajouterCarte(poke);
+            System.out.println("Pokemon envoyé dans la défausse ! ");
+        }
+
+        else System.out.println("Pokemon en vie");
+    } 
 
     /**
      * Permet de récupérer un Pokémon sur le terrain du joueur (pour l'attaquer par exemple)
