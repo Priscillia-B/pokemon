@@ -44,7 +44,7 @@ public class MainJoueur {
         {
             String main = "";
             for(Pokemon poke : m_main)
-            {
+            {   
                 main += poke.toString() + "\n";
             }
             return main;

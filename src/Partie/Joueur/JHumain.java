@@ -165,6 +165,11 @@ public class JHumain extends Joueur {
         return m_nom;
     }
 
+    public Terrain getTerrain()
+    {
+        return m_pokeEnJeu;
+    }
+
     @Override
     public String toString()
     {

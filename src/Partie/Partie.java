@@ -62,7 +62,8 @@ public class Partie {
             System.out.println("Au tour de " + m_joueur1.getNom() + "\n");
             m_joueur1.pioche();
             m_joueur1.remplirTerrain();
-
+            
+            m_joueur1.getTerrain().afficheTerrain();
             estEnCours = false;
         }
     }

@@ -41,6 +41,27 @@ public class Terrain {
         return terrain;
     }
 
+    public void afficheTerrain()
+    {
+        for(Pokemon poke : m_poke)
+        {    
+            System.out.println();
+            for(int i = 0; i < 3 ; i++)
+            {
+                System.out.print("〰️");
+            }
+            System.out.println(poke.getNom());
+            System.out.println(poke.getAttaque());
+
+            for(int i = 0; i < 3 ; i++)
+            {
+                System.out.print("〰️");
+            }
+            System.out.print("\t\t");
+        }
+        System.out.println();
+    }
+
     public Pokemon getPoke(int num)
     {
         return m_poke.get(num);

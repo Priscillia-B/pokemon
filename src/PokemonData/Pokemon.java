@@ -77,6 +77,26 @@ public class Pokemon {
     {
         return m_pv <= 0;
     }
+    
+    public String getNom()
+    {
+        return m_nom;
+    }
+
+    public String getElement()
+    {
+        return m_element.toString();
+    }
+
+    public int getPV()
+    {
+        return m_pv;
+    }
+
+    public int getAttaque()
+    {
+        return m_att;
+    }
 
     public int avantage(Pokemon cible)
     {
