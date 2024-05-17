@@ -21,62 +21,27 @@ public class JHumain extends Joueur {
     private MainJoueur m_enMain;
     private Defausse m_defausse;
     private Terrain m_pokeEnJeu;
-    private final boolean m_estRobot;
 
     /**
      * Créé un nouveau Joueur avec un pseudo, initialisation de ses Pokémon automatique
      * @param nom : pseudo du joueur
      */
-    public JHumain(String nom, boolean estRobot, int nbrCartesInit)
+    public JHumain(String nom, int nbrCartesInit)
     {
         m_nom = nom;
         m_deck = new Deck(nbrCartesInit);
         m_enMain = new MainJoueur();
         m_defausse = new Defausse();
         m_pokeEnJeu = new Terrain();
-        m_estRobot = estRobot;
         pioche();
         remplirTerrain();
-    }
-
-    /**
-     * Initialise le deck du joueur avec 21 Pokémon générés aléatoirement, liste des noms tirée depuis un fichier texte. Pas deux fois le même nom de Pokémon.
-     * @return liste de 21 Pokémon
-     */
-    private ArrayList<Pokemon> creerDeck()
-    {
-        ArrayList<String> nomsPoke = new ArrayList<>();
-        ArrayList<Pokemon> deck = new ArrayList <>();
-
-        try
-        {
-            File doc = new File("listeNomPoke.txt");
-            Scanner lecteur = new Scanner(doc);
-
-            while(lecteur.hasNextLine())
-            {
-                nomsPoke.add(lecteur.nextLine());
-            }
-
-            lecteur.close();
-        }
-        catch (FileNotFoundException ignored) { }
-
-        Random r = new Random();
-        for(int i = 0; i < 21 ; i++) {
-            int nbr_poke = r.nextInt(nomsPoke.size());
-
-            deck.add(new Pokemon(nomsPoke.get(nbr_poke)));
-            nomsPoke.remove(nbr_poke);
-        }
-
-        return deck;
     }
 
     /**
      * Fais "piocher" (transfert de Pokémon depuis le deck vers la main) jusqu'à ce qu'il ait 5 cartes en main
      * @return le nombre de cartes piochées (0 si aucune carte)
      */
+    @Override
     public int pioche()
     {
         int carte_piochees = 0;
@@ -89,6 +54,7 @@ public class JHumain extends Joueur {
         return carte_piochees;
     }
 
+    @Override
     public int remplirTerrain()
     {
         int nbrPokePoses = 0;
@@ -123,13 +89,15 @@ public class JHumain extends Joueur {
      * @param numAttaquant : numéro entre 0 et 2 correspondant au numéro du Pokémon attaquant sur le terrain
      * @param numCible : pareil, mais pour le Pokémon qui se fait attaquer
      */
+    @Override
     public void attaquer(Joueur ennemi, int numAttaquant, int numCible)
     {
-        boolean attaqueKO;
+        Pokemon attaquant = getPokeSurTerrain(numAttaquant);
+        Pokemon cible = ennemi.getPokeSurTerrain(numCible);
 
-        attaqueKO = getPokeSurTerrain(numAttaquant).attaquer(ennemi.getPokeSurTerrain(numCible));
+        attaquant.attaquer(cible);
 
-        if(attaqueKO)
+        if(cible.estKO())
         {
             ennemi.pokeKO(numCible);
         }
@@ -143,11 +111,13 @@ public class JHumain extends Joueur {
      * @param num
      * @return
      */
+    @Override
     public Pokemon getPokeSurTerrain(int num)
     {
         return m_pokeEnJeu.getPoke(num);
     }
 
+    @Override
     void pokeKO(int num)
     {
         Pokemon poke = m_pokeEnJeu.pokeKO(num);
@@ -161,16 +131,12 @@ public class JHumain extends Joueur {
         return m_enMain.estVide();
     }
 
-    public boolean estRobot()
-    {
-        return m_estRobot;
-    }
-
     public void afficherDeck()
     {
         System.out.println(m_deck);
     }
 
+    @Override
     public void afficherMain()
     {
         System.out.println(m_enMain);
@@ -186,6 +152,7 @@ public class JHumain extends Joueur {
         System.out.println(m_defausse);
     }
 
+    @Override
     public String getNom()
     {
         return m_nom;

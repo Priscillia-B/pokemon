@@ -57,9 +57,9 @@ public class Pokemon {
      * @param cible : Pokémon à attaquer
      * @return true si la cible a été mise KO
      */
-    public boolean attaquer(Pokemon cible)
+    public void attaquer(Pokemon cible)
     {
-        return cible.recevoirAttaque(m_att, m_element.getAvantage());
+        cible.recevoirAttaque(m_att, m_element.getAvantage());
     }
 
     /**
@@ -68,13 +68,17 @@ public class Pokemon {
      * @param element : Nom de l'élément contre lequel l'attaquant à un avantage.
      * @return true si le Pokémon a été mis KO
      */
-    private boolean recevoirAttaque(int puissance, String element)
+    private void recevoirAttaque(int puissance, String element)
     {
         m_pv -= puissance;
         if(element.equals(m_element.toString()))
         {
             m_pv -= 10;
         }
+    }
+
+    public boolean estKO()
+    {
         return m_pv <= 0;
     }
 

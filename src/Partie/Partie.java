@@ -1,14 +1,16 @@
 package Partie;
 
 import Partie.Joueur.JHumain;
+import Partie.Joueur.JRobot;
+import Partie.Joueur.Joueur;
 
 import java.util.Random;
 import java.util.Scanner;
 
 public class Partie {
 
-    private JHumain m_joueur1;
-    private JHumain m_joueur2;
+    private Joueur m_joueur1;
+    private Joueur m_joueur2;
 
     public Partie()
     {
@@ -39,13 +41,13 @@ public class Partie {
         Random rnd = new Random();
         if(rnd.nextBoolean())
         {
-            m_joueur1 = new JHumain(nomPremierJoueur, false, 20);
-            m_joueur2 = new JHumain(nomDeuxiemeJoueur, true, 21);
+            m_joueur1 = new JHumain(nomPremierJoueur, 20);
+            m_joueur2 = new JRobot(nomDeuxiemeJoueur, 21);
         }
         else
         {
-            m_joueur1 = new JHumain(nomDeuxiemeJoueur, true, 20);
-            m_joueur2 = new JHumain(nomPremierJoueur, false, 21);
+            m_joueur1 = new JRobot(nomDeuxiemeJoueur, 20);
+            m_joueur2 = new JHumain(nomPremierJoueur, 21);
         }
     }
 
