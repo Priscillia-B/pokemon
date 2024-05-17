@@ -1,20 +1,23 @@
 package Partie;
 
-import Partie.Joueur.Joueur;
+import Partie.Joueur.JHumain;
 
 import java.util.Random;
 import java.util.Scanner;
 
 public class Partie {
 
-    private Joueur m_joueur1;
-    private Joueur m_joueur2;
+    private JHumain m_joueur1;
+    private JHumain m_joueur2;
 
     public Partie()
     {
         Scanner sc = new Scanner(System.in);
         System.out.println("Veuillez entrer un nom utilisateur");
         initJoueurs(sc.nextLine(), "Bot");
+
+        m_joueur1.remplirTerrain();
+        m_joueur2.remplirTerrain();
 
         lancerPartie();
     }
@@ -36,27 +39,32 @@ public class Partie {
         Random rnd = new Random();
         if(rnd.nextBoolean())
         {
-            m_joueur1 = new Joueur(nomPremierJoueur, false, 20);
-            m_joueur2 = new Joueur(nomDeuxiemeJoueur, true, 21);
+            m_joueur1 = new JHumain(nomPremierJoueur, false, 20);
+            m_joueur2 = new JHumain(nomDeuxiemeJoueur, true, 21);
         }
         else
         {
-            m_joueur1 = new Joueur(nomDeuxiemeJoueur, true, 20);
-            m_joueur2 = new Joueur(nomPremierJoueur, false, 21);
+            m_joueur1 = new JHumain(nomDeuxiemeJoueur, true, 20);
+            m_joueur2 = new JHumain(nomPremierJoueur, false, 21);
         }
     }
 
     public void lancerPartie()
     {
-        boolean estEnCours = false;
+        boolean estEnCours = true;
         int tour = 1;
         while(estEnCours)
         {
-            //Ici coder les différentes parties du tour (pioche, pose des cartes, attaques), puis incrémenter tour. Vérifier après attaque si il y a un gagnant
+            System.out.println("DÉBUT DU TOUR " + tour +"\n");
+
+            System.out.println("Au tour de " + m_joueur1.getNom() + "\n");
+            m_joueur1.pioche();
+            m_joueur1.remplirTerrain();
+
         }
     }
 
-    private void annonceGagnant(Joueur gagnant)
+    private void annonceGagnant(JHumain gagnant)
     {
         //petite fonction pour afficher la fin de partie et le gagnant
     }
