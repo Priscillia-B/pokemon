@@ -100,6 +100,7 @@ public class Pokemon {
 
     public int avantage(Pokemon cible)
     {
+
         if(getElement().equals(cible.m_element.getAvantage()))
         {
             return -10;
@@ -112,6 +113,7 @@ public class Pokemon {
             return 0;
         }
     }
+        
 
     /**
      * Créé un String contenant les informations d'un Pokémon

@@ -52,19 +52,33 @@ public class Partie {
     }
 
     public void lancerPartie()
-    {
+    {   //C'est pas fini !
         boolean estEnCours = true;
         int tour = 1;
         while(estEnCours)
         {
-            System.out.println("DÉBUT DU TOUR " + tour +"\n");
+            System.out.println("\t\t\t\t\t\t\t\tTour " + tour);
 
-            System.out.println("Au tour de " + m_joueur1.getNom() + "\n");
+            System.out.println("\t\t\t\t\t\t\tC'est au tour de " + m_joueur1.getNom() + "\n");
             m_joueur1.pioche();
             m_joueur1.remplirTerrain();
-            
+            System.out.println("Pioche  : " + m_joueur1.getDeck().getNbrDeck() + " pokemons");
+            System.out.println("Défausse  : " + m_joueur1.getDefausse().getNbrDefausse() + " pokemons");
             m_joueur1.getTerrain().afficheTerrain();
-            estEnCours = false;
+            for(int i = 0; i <133; i++ ) System.out.print("▃");
+            m_joueur2.getTerrain().afficheTerrain();
+            System.out.println("Pioche  : " + m_joueur2.getDeck().getNbrDeck() + " pokemons");
+            System.out.println("Défausse  : " + m_joueur2.getDefausse().getNbrDefausse() + " pokemons\n\n");
+            m_joueur1.afficherMain();
+
+            m_joueur1.attaquer(m_joueur2);
+
+            tour++;
+            
+            if(tour == 3)
+            {
+                estEnCours = false;
+            }
         }
     }
 

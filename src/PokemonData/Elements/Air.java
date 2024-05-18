@@ -25,6 +25,6 @@ public class Air extends Element{
      */
     @Override
     public String toString() {
-        return "Air";
+        return "Air 💨";
     }
 }

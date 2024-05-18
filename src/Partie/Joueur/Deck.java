@@ -57,6 +57,11 @@ public class Deck {
         return m_deck.isEmpty();
     }
 
+    public int getNbrDeck()
+    {
+        return m_deck.size();
+    }
+    
     @Override
     public String toString()
     {

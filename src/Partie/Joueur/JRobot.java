@@ -62,7 +62,6 @@ public class JRobot extends Joueur {
             {
                 ennemi.pokeKO(numCible);
             }
-            else System.out.println("Pokemon en vie");
         }
     }
 
@@ -153,6 +152,16 @@ public class JRobot extends Joueur {
     public String getNom()
     {
         return m_nom;
+    }
+
+    public Deck getDeck()
+    {
+        return m_deck;
+    }
+
+    public Defausse getDefausse()
+    {
+        return m_defausse;
     }
 
     @Override

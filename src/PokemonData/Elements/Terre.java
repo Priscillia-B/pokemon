@@ -25,6 +25,6 @@ public class Terre extends Element {
      */
     @Override
     public String toString() {
-        return "Terre";
+        return "Terre 🌍";
     }
 }

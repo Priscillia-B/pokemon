@@ -15,4 +15,7 @@ public abstract class Joueur {
     public abstract int getNbrPokeTerrain();
     protected abstract int determinerCible(Pokemon attaquant);
     public abstract boolean mainEstVide();
+    public abstract Deck getDeck();
+    public abstract Defausse getDefausse();
+
 }

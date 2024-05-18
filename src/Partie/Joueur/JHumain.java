@@ -190,7 +190,7 @@ public class JHumain extends Joueur {
     {
         return m_nom;
     }
-
+    
     public Terrain getTerrain()
     {
         return m_pokeEnJeu;
@@ -199,6 +199,16 @@ public class JHumain extends Joueur {
     @Override
     public int getNbrPokeTerrain() {
         return m_pokeEnJeu.getNbrPoke();
+    }
+
+    public Deck getDeck()
+    {
+        return m_deck;
+    }
+
+    public Defausse getDefausse()
+    {
+        return m_defausse;
     }
 
     @Override

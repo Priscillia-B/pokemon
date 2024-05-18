@@ -42,7 +42,7 @@ public class MainJoueur {
         }
         else
         {
-            String main = "";
+            String main = "En main :\n";
             for(Pokemon poke : m_main)
             {   
                 main += poke.toString() + "\n";

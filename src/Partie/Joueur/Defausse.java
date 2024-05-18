@@ -17,4 +17,9 @@ public class Defausse {
     {
         m_defausse.add(poke);
     }
+
+    public int getNbrDefausse()
+    {
+        return m_defausse.size();
+    }
 }

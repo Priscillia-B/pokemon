@@ -25,6 +25,6 @@ public class Eau extends Element{
      */
     @Override
     public String toString() {
-        return "Eau";
+        return "Eau 💧";
     }
 }
