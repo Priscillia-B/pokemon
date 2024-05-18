@@ -2,6 +2,7 @@ package Partie.Joueur;
 
 import PokemonData.Pokemon;
 
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -87,13 +88,28 @@ public class JHumain extends Joueur {
      */
     public void attaquer(Joueur ennemi)
     {
+        Scanner sc = new Scanner(System.in);
+        int attaquesEffectuees = 0;
+        ArrayList<Pokemon> dejaAttaque = new ArrayList<>();
+        while(attaquesEffectuees < getNbrPokeTerrain()) {
+            try {
+                System.out.println("Veuillez sélectionner le numéro du Pokémon qui va attaquer");
+                Pokemon attaquant = getPokeSurTerrain(sc.nextInt());
 
+                System.out.println("Veuillez sélectionner le numéro du Pokémon à attaquer");
+                Pokemon cible = ennemi.getPokeSurTerrain(sc.nextInt());
 
-        /*int etat = 7;
-        int numAttaquant = choisirAttaquant(etat);
-        int numCible = choisirCible();
-        Pokemon attaquant = getPokeSurTerrain(numAttaquant);
-        Pokemon cible = ennemi.getPokeSurTerrain(numCible);*/
+                if(!dejaAttaque.contains(attaquant)) {
+                    attaquant.attaquer(cible);
+                    attaquesEffectuees++;
+                    dejaAttaque.add(attaquant);
+                }
+            } catch (java.lang.IndexOutOfBoundsException e) {
+                System.out.println("Le numéro indiqué n'est pas valide");
+            } catch (java.util.InputMismatchException e) {
+                System.out.println("!! Veuillez entrer un nombre !!");
+            }
+        }
     }
 
     protected int determinerCible(Pokemon attaquant)
