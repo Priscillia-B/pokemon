@@ -13,7 +13,13 @@ package PokemonData
         + <<Create>> Pokemon(nom : String)
         + attaquer(cible : Pokemon)
         - recevoirAttaque(puissance : Integer, element : String)
-        
+        + estKO() : Boolean
+        + avantage(cible : Pokemon) : Integer
+        + getNom() : String
+        + getElement() : String
+        + getPV() : Integer
+        + getAttaque() : Integer
+        + toString() : String
     }
     
     package Elements
@@ -21,30 +27,35 @@ package PokemonData
         abstract class Element
         {
             + {abstract} getAvantage() : String
+            + {abstract} getDesavantage() : String
             + {abstract} toString() : String
         }
         
         class Terre
         {
             + getAvantage() : String
+            + getDesavantage() : String
             + toString() : String
         }
     
         class Eau
         {
             + getAvantage() : String
+            + getDesavantage() : String
             + toString() : String
         }
         
         class Feu
         {
             + getAvantage() : String
+            + getDesavantage() : String
             + toString() : String
         }
         
         class Air
         {
             + getAvantage() : String
+            + getDesavantage() : String
             + toString() : String
         }
     }
@@ -56,25 +67,98 @@ package Partie
     {
         + <<Create>> Partie()
         + <<Create>> Partie(nomJoueur : String)
+        - initJoueurs(nomPremierJoueur : String, nomDeuxiemeJoueur : String)
+        + lancerPartie()
+        - annonceGagnant(gagnant : Joueur)
     }
 
-    class Terrain
+    package Joueur
     {
-        + <<Create>> Terrain(j1 : Joueur, j2 : Joueur)
-        ~ rempliTerrain(joueur : Joueur, pokeJoues : Pokemon[*])
-    }
+        abstract class Joueur
+        {
+            + {abstract} pioche() : Integer
+            + {abstract} remplirTerrain() : Integer
+            ~ {abstract} pokeKO(num : Integer)
+            + {abstract} attaquer(ennemi : Joueur)
+            # {abstract} determinerCible(attaquant : Pokemon)
+            + {abstract} getNbrPokeTerrain() : Integer
+            + {abstract} getPokeSurTerrain() : Pokemon
+            + {abstract} getNom() : String
+            + {abstract} getTerrain() : Terrain
+            + {abstract} mainEstVide() : Boolean
+        }
 
-    class Joueur
-    {   
-        - m_estRobot : Boolean
-        + <<Create>> Joueur(nom : String, estRoboy : Boolean)
-        + creerDeck() : Pokemon[*]
-        + ajoutDefausse(carte : Pokemon)
-        + pioche()
-        + afficherListePokemon(liste : Pokemon[*]) : String
-        + toString() : String
+        class JHumain
+        {
+            - m_nom : String
+
+            + <<Create>> Joueur(nom : String, nbrCartesInit : Integer)
+            + pioche()
+            + remplirTerrain() : Integer
+            + attaquer(ennemi : Joueur)
+            # determinerCible(attaquant : Pokemon)
+            ~ pokeKO(num : Integer) : Integer
+            + mainEstVide() : Boolean
+            + getNom() : String
+            + getTerrain() : Terrain
+            + getNbrPokeTerrain() : Integer
+            + getPokeSurTerrain(num : Integer
+
+            - choixPokePoser() : Integer
+            + toString() : String
+        }
+
+        class JRobot
+        {
+            + <<Create>> Joueur(nom : String, nbrCartesInit : Integer)
+            + pioche()
+            + remplirTerrain() : Integer
+            + attaquer(ennemi : Joueur)
+            # determinerCible(attaquant : Pokemon)
+            ~ pokeKO(num : Integer) : Integer
+            + mainEstVide() : Boolean
+            + getNom() : String
+            + getTerrain() : Terrain
+            + getNbrPokeTerrain() : Integer
+            + getPokeSurTerrain(num : Integer
+
+            +toString() : String
+        }
+
+        class Deck
+        {
+            + <<Create>> Deck(nbrCartesInit : Integer)
+            - remplirDeck(nbrCartesInit : Integer) : Pokemon[*]
+            ~ pioche() : Pokemon
+            ~ estVide() : Boolean
+            + toString() : String
+        }
+
+        class MainJoueur
+        {
+            + <<Create>> MainJoueur()
+            ~ ajoutCarte(poke : Pokemon)
+            ~ poseCarte(num : Integer) : Pokemon
+            ~ estPleine() : Boolean
+            ~ estVide() : Boolean
+            + toString() : String
+        }
+
+        class Terrain
+        {
+            + <<Create>> Terrain()
+            ~ pokeKo(num : Integer) : Pokemon
+            + afficheTerrain()
+            + getPoke(num : Integer) : Pokemon
+            + toString() : String
+        }
+
+        class Defausse
+        {
+            + <<Create>> Defausse()
+            ~ ajouterCarte(poke : Pokemon)
+        }
     }
-  
 }
 
 
@@ -83,6 +167,9 @@ Terre -u-|>  Element
 Eau -u-|>  Element
 Feu -u-|>  Element
 Air -u-|>  Element
+
+JHumain -u-|> Joueur
+JRobot -u-|> Joueur
 
 Pokemon "*" o----> "1\n - m_element" Element : possède >
 

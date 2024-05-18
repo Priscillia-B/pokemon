@@ -68,7 +68,7 @@ public class Partie {
         }
     }
 
-    private void annonceGagnant(JHumain gagnant)
+    private void annonceGagnant(Joueur gagnant)
     {
         //petite fonction pour afficher la fin de partie et le gagnant
     }
