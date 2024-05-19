@@ -76,7 +76,7 @@ package Partie
 
     package Joueur
     {
-        abstract class Joueur
+        abstract class joueur
         {   
             + {abstract} remplirTerrain() : Integer
             + {abstract} getPokeSurTerrain() : Pokemon
@@ -93,7 +93,7 @@ package Partie
             + {abstract} getDefausse() : Defausse;
         }
 
-        class JHumain extends Joueur
+        class JHumain 
         {
             - m_nom : String
 
@@ -115,7 +115,7 @@ package Partie
             + toString() : String
         }
 
-        class JRobot extends Joueur
+        class JRobot 
         {
             + <<Create>> Joueur(nom : String, nbrCartesInit : Integer)
             + pioche()
@@ -182,29 +182,31 @@ Eau -u-|>  Element
 Feu -u-|>  Element
 Air -u-|>  Element
 
+JHumain -u-|> joueur
+JRobot -u-|> joueur
 
 Pokemon "*" o----> "1\n - m_element" Element : possède >
 
 Deck "*" o--> "1\n -m_deck" Pokemon : appartient >
 Defausse "*" o--> "1\n -m_defausse" Pokemon : appartient >
 
-JHumain "*" o----> "0..21  \n- m_deck\n" Deck :  possède >
-JHumain "*" o----> "0..5 \n - m_enMain" MainJoueur : possède >
-JHumain "*" o----> "\t0..21 \n - m_defausse\n" Defausse : possède >
-JHumain "*" o----> "\t0..21 \n - m_pokeEnJeu\n" Terrain : possède >
+JHumain "*" o----> "0..21  \n- m_deck\n" Deck :  contient >
+JHumain "*" o----> "0..5 \n - m_enMain" MainJoueur : contient >
+JHumain "*" o----> "\t0..21 \n - m_defausse\n" Defausse : contient >
+JHumain "*" o----> "\t0..21 \n - m_pokeEnJeu\n" Terrain : contient >
 
-JRobot "*" o----> "0..21  \n- m_deck\n" Deck :  possède >
-JRobot "*" o----> "0..5 \n - m_enMain" MainJoueur : possède >
-JRobot "*" o----> "\t0..21 \n - m_defausse\n" Defausse : possède >
-JRobot "*" o----> "\t0..21 \n - m_pokeEnJeu\n" Terrain : possède >
+JRobot "*" o----> "0..21  \n- m_deck\n" Deck :  contient >
+JRobot "*" o----> "0..5 \n - m_enMain" MainJoueur : contient >
+JRobot "*" o----> "\t0..21 \n - m_defausse\n" Defausse : contient >
+JRobot "*" o----> "\t0..21 \n - m_pokeEnJeu\n" Terrain : contient >
 
 MainJoueur "*" o---> "0..5\n -m_main" Pokemon : possède >
 
 
 Terrain "*" o----> "0..3 \n -m_poke\n" Pokemon : accueil > 
 
-partie "*" o---> "0..1 \n -m_joueur1\t" JRobot : est composée de  > 
-partie "*" o---> "0..1 \n -m_joueur2" JHumain : est composée de>
+partie "*" o---> "0..1 \n -m_joueur1" joueur : est composée de > 
+partie "*" o---> "0..1 \n -m_joueur2" joueur : est composée de >
 
 
 @enduml
