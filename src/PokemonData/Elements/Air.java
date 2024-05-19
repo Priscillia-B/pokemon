@@ -7,16 +7,17 @@ public class Air extends Element{
 
     /**
      * Permet de récupérer le nom de l'élément contre lequel cet élément à l'avantage
+     *
      * @return : Nom de l'élément faible
      */
     @Override
-    public String getAvantage() {
-        return "Terre";
+    public Element getAvantage() {
+        return new Terre();
     }
 
     @Override
-    public String getDesavantage() {
-        return "Feu";
+    public Element getDesavantage() {
+        return new Feu();
     }
 
     /**

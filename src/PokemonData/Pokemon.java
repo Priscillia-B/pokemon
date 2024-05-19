@@ -59,7 +59,7 @@ public class Pokemon {
      */
     public void attaquer(Pokemon cible)
     {
-        int puissance = m_att += avantage(cible);
+        int puissance = (m_att + avantage(cible));
         cible.recevoirAttaque(puissance);
     }
 
@@ -100,14 +100,13 @@ public class Pokemon {
 
     public int avantage(Pokemon cible)
     {
-
-        if(getElement().equals(cible.m_element.getAvantage()))
-        {
-            return -10;
-        }
-        else if(getElement().equals(cible.m_element.getDesavantage()))
+        if(m_element.getAvantage().equals(cible.m_element))
         {
             return 10;
+        }
+        else if(m_element.getDesavantage().equals(cible.m_element))
+        {
+            return -10;
         }
         else {
             return 0;

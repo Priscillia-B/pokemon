@@ -28,36 +28,37 @@ package PokemonData
     {
         abstract class Element
         {
-            + {abstract} getAvantage() : String
-            + {abstract} getDesavantage() : String
+            + {abstract} getAvantage() : Element
+            + {abstract} getDesavantage() : Element
             + {abstract} toString() : String
+            + equals(autre : Element) : Boolean
         }
         
         class Terre
         {
-            + getAvantage() : String
-            + getDesavantage() : String
+            + getAvantage() : Element
+            + getDesavantage() : Element
             + toString() : String
         }
     
         class Eau
         {
-            + getAvantage() : String
-            + getDesavantage() : String
+            + getAvantage() : Element
+            + getDesavantage() : Element
             + toString() : String
         }
         
         class Feu
         {
-            + getAvantage() : String
-            + getDesavantage() : String
+            + getAvantage() : Element
+            + getDesavantage() : Element
             + toString() : String
         }
         
         class Air
         {
-            + getAvantage() : String
-            + getDesavantage() : String
+            + getAvantage() : Element
+            + getDesavantage() : Element
             + toString() : String
         }
     }

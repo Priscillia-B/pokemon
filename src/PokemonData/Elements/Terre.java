@@ -7,16 +7,17 @@ public class Terre extends Element {
 
     /**
      * Permet de récupérer le nom de l'élément contre lequel cet élément à l'avantage
+     *
      * @return : Nom de l'élément faible
      */
     @Override
-    public String getAvantage() {
-        return "Eau";
+    public Element getAvantage() {
+        return new Eau();
     }
 
     @Override
-    public String getDesavantage() {
-        return "Air";
+    public Element getDesavantage() {
+        return new Air();
     }
 
     /**

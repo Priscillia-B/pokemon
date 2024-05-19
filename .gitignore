@@ -14,3 +14,4 @@ modules.xml
 *.zip
 *.tar.gz
 *.rar
+/uml/*.png
