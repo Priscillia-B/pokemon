@@ -1,0 +1,85 @@
+@startuml
+skinparam groupInheritance 2
+
+package PokemonData
+{
+    class Pokemon
+    {
+        - m_nom : String
+        - m_pv : Integer
+        - m_att : Integer
+        
+        + <<Create>> Pokemon(nom : String, vie : Integer, attaque : Integer)
+        + attaquer(cible : Pokemon)
+        ~ recevoirAttaque(degats : Integer) : Boolean
+        ~ tombeKO()
+    }
+    
+    package Elements
+    {
+        abstract class Element
+        {
+            + {abstract} getAvantage() : String
+            + {abstract} toString() : String
+        }
+        
+        class Terre
+        {
+            + getAvantage() : String
+            + toString() : String
+        }
+        
+        class Eau
+        {
+            + getAvantage() : String
+            + toString() : String
+        }
+        
+        class Feu
+        {
+            + getAvantage() : String
+            + toString() : String
+        }
+        
+        class Air
+        {
+            + getAvantage() : String
+            + toString() : String
+        }
+    }
+}
+
+package Partie
+{
+
+    class Terrain
+    {
+
+    }
+
+    class Joueur
+    {
+        + ajoutDefausse(carte : Pokemon)
+        + piocher()
+        + placerPokemon()
+    }
+  
+}
+
+
+
+Terre -u-|>  Element
+Eau -u-|>  Element
+Feu -u-|>  Element
+Air -u-|>  Element
+
+Pokemon "*" o----> "1\n - m_element" Element : possède >
+Terrain "*" o----> "0..6\n - m_stock" Pokemon : utilise >
+
+Joueur "*" o----> "0..21  \n- m_deck\n" Pokemon :  possède >
+Joueur "*" o----> "0..5 \n - m_enMain" Pokemon : possède >
+Joueur "*" o----> "\t0..21 \n - m_defausse\n" Pokemon : possède >
+
+Joueur .----> Pokemon : <<uses>>
+
+@enduml
