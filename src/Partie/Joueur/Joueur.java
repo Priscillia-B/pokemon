@@ -17,5 +17,5 @@ public abstract class Joueur {
     public abstract boolean mainEstVide();
     public abstract Deck getDeck();
     public abstract Defausse getDefausse();
-
+   
 }

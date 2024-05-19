@@ -159,14 +159,10 @@ public class JHumain extends Joueur {
         System.out.println("Pokemon envoyé dans la défausse ! ");
     }
 
+    @Override
     public boolean mainEstVide()
     {
         return m_enMain.estVide();
-    }
-
-    public void afficherDeck()
-    {
-        System.out.println(m_deck);
     }
 
     @Override
@@ -175,22 +171,13 @@ public class JHumain extends Joueur {
         System.out.println(m_enMain);
     }
 
-    public void afficherTerrain()
-    {
-        System.out.println(m_pokeEnJeu);
-    }
-
-    public void afficherDefausse()
-    {
-        System.out.println(m_defausse);
-    }
-
     @Override
     public String getNom()
     {
         return m_nom;
     }
     
+    @Override
     public Terrain getTerrain()
     {
         return m_pokeEnJeu;
@@ -201,11 +188,13 @@ public class JHumain extends Joueur {
         return m_pokeEnJeu.getNbrPoke();
     }
 
+    @Override
     public Deck getDeck()
     {
         return m_deck;
     }
 
+    @Override
     public Defausse getDefausse()
     {
         return m_defausse;

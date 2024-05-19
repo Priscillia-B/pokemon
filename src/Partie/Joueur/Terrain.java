@@ -31,16 +31,6 @@ public class Terrain {
         return poke;
     }
 
-    @Override
-    public String toString() {
-        String terrain = "Terrain :";
-        for(Pokemon poke : m_poke)
-        {
-            terrain += ("\n" + poke);
-        }
-        return terrain;
-    }
-
     public void afficheTerrain()
     {   
         System.out.println("");
@@ -60,7 +50,7 @@ public class Terrain {
 
         for (Pokemon poke : m_poke) 
         {  
-            //Calculer la longueur de l'espacement avant et après le nom
+            //Calculer la longueur de l'espacement avant et après le nom idem pour chaque nouvelle ligne avec des infos (vie, affinité)
             int espaceAvant = (34- poke.getNom().length()) / 2;
             int espaceApres = 34 - poke.getNom().length() - espaceAvant;
 
@@ -172,5 +162,15 @@ public class Terrain {
     public Pokemon getPoke(int num)
     {
         return m_poke.get(num);
+    }
+
+    @Override
+    public String toString() {
+        String terrain = "Terrain :";
+        for(Pokemon poke : m_poke)
+        {
+            terrain += ("\n" + poke);
+        }
+        return terrain;
     }
 }

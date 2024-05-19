@@ -18,7 +18,9 @@ package PokemonData
         + getNom() : String
         + getElement() : String
         + getPV() : Integer
+        + getPV() : Integer
         + getAttaque() : Integer
+        + avantage(cible : Pokemon) : Integer
         + toString() : String
     }
     
@@ -75,53 +77,60 @@ package Partie
     package Joueur
     {
         abstract class Joueur
-        {
-            + {abstract} pioche() : Integer
+        {   
             + {abstract} remplirTerrain() : Integer
-            ~ {abstract} pokeKO(num : Integer)
-            + {abstract} attaquer(ennemi : Joueur)
-            # {abstract} determinerCible(attaquant : Pokemon)
-            + {abstract} getNbrPokeTerrain() : Integer
             + {abstract} getPokeSurTerrain() : Pokemon
+            ~ {abstract} pokeKO(num : Integer)
             + {abstract} getNom() : String
+            + {abstract} pioche() : Integer
+            + {abstract} afficherMain() 
+            + {abstract} attaquer(ennemi : Joueur)
             + {abstract} getTerrain() : Terrain
+            + {abstract} getNbrPokeTerrain() : Integer
+            # {abstract} determinerCible(attaquant : Pokemon)
             + {abstract} mainEstVide() : Boolean
+            + {abstract} getDeck() : Deck
+            + {abstract} getDefausse() : Defausse;
         }
 
-        class JHumain
+        class JHumain extends Joueur
         {
             - m_nom : String
 
             + <<Create>> Joueur(nom : String, nbrCartesInit : Integer)
-            + pioche()
+            + pioche() : Integer
             + remplirTerrain() : Integer
+            - choixPokePoser() : Integer
             + attaquer(ennemi : Joueur)
-            # determinerCible(attaquant : Pokemon)
+            # determinerCible(attaquant : Pokemon) : Integer
+            + getPokeSurTerrain(num : Integer) : Pokemon
             ~ pokeKO(num : Integer) : Integer
             + mainEstVide() : Boolean
+            + afficherMain() 
             + getNom() : String
             + getTerrain() : Terrain
             + getNbrPokeTerrain() : Integer
-            + getPokeSurTerrain(num : Integer
-
-            - choixPokePoser() : Integer
+            + getDeck() : Deck
+            + getDefausse() : Defausse
             + toString() : String
         }
 
-        class JRobot
+        class JRobot extends Joueur
         {
             + <<Create>> Joueur(nom : String, nbrCartesInit : Integer)
             + pioche()
             + remplirTerrain() : Integer
             + attaquer(ennemi : Joueur)
             # determinerCible(attaquant : Pokemon)
+            + getPokeSurTerrain(num : Integer) : Pokemon
             ~ pokeKO(num : Integer) : Integer
             + mainEstVide() : Boolean
-            + getNom() : String
+            + afficherMain()
             + getTerrain() : Terrain
             + getNbrPokeTerrain() : Integer
-            + getPokeSurTerrain(num : Integer
-
+            + getNom() : String
+            + getDeck() : Deck
+            + getDefausse() : Defausse
             +toString() : String
         }
 
@@ -131,6 +140,7 @@ package Partie
             - remplirDeck(nbrCartesInit : Integer) : Pokemon[*]
             ~ pioche() : Pokemon
             ~ estVide() : Boolean
+            + getNbrDeck() : Integer
             + toString() : String
         }
 
@@ -147,6 +157,8 @@ package Partie
         class Terrain
         {
             + <<Create>> Terrain()
+            + getNbrPoke() : Integer
+            ~ ajoutPoke(poke : Pokemon) 
             ~ pokeKo(num : Integer) : Pokemon
             + afficheTerrain()
             + getPoke(num : Integer) : Pokemon
@@ -157,6 +169,8 @@ package Partie
         {
             + <<Create>> Defausse()
             ~ ajouterCarte(poke : Pokemon)
+            + getNbrDefausse() : Integer
+            + toString() : String
         }
     }
 }
@@ -168,25 +182,29 @@ Eau -u-|>  Element
 Feu -u-|>  Element
 Air -u-|>  Element
 
-JHumain -u-|> Joueur
-JRobot -u-|> Joueur
 
 Pokemon "*" o----> "1\n - m_element" Element : possède >
 
+Deck "*" o--> "1\n -m_deck" Pokemon : appartient >
+Defausse "*" o--> "1\n -m_defausse" Pokemon : appartient >
 
-Joueur "*" o----> "0..21  \n- m_deck\n" Pokemon :  possède >
-Joueur "*" o----> "0..5 \n - m_enMain" Pokemon : possède >
-Joueur "*" o----> "\t0..21 \n - m_defausse\n" Pokemon : possède >
+JHumain "*" o----> "0..21  \n- m_deck\n" Deck :  possède >
+JHumain "*" o----> "0..5 \n - m_enMain" MainJoueur : possède >
+JHumain "*" o----> "\t0..21 \n - m_defausse\n" Defausse : possède >
+JHumain "*" o----> "\t0..21 \n - m_pokeEnJeu\n" Terrain : possède >
 
-Joueur .----> Pokemon : <<uses>>
+JRobot "*" o----> "0..21  \n- m_deck\n" Deck :  possède >
+JRobot "*" o----> "0..5 \n - m_enMain" MainJoueur : possède >
+JRobot "*" o----> "\t0..21 \n - m_defausse\n" Defausse : possède >
+JRobot "*" o----> "\t0..21 \n - m_pokeEnJeu\n" Terrain : possède >
 
-Terrain "*" o----> "0..1 \n -m_joueur1" Joueur : accueil > 
-Terrain "*" o----> "0..1 \n -m_joueur2\n" Joueur : accueil > 
-Terrain "*" o----> "0..21 \n -m_pokeJ1\n" Pokemon : utilise > 
-Terrain "*" o----> "0..21 \n -m_pokeJ2\n" Pokemon : utilise > 
+MainJoueur "*" o---> "0..5\n -m_main" Pokemon : possède >
 
-partie "*" o---> "0..1 \n -m_joueur1\t" Joueur : a > 
-partie "*" o---> "0..1 \n -m_joueur2" Joueur : a >
-partie "*" o--> "0..1 \n\n -m_terrain" Terrain : se jour sur >
+
+Terrain "*" o----> "0..3 \n -m_poke\n" Pokemon : accueil > 
+
+partie "*" o---> "0..1 \n -m_joueur1\t" JRobot : est composée de  > 
+partie "*" o---> "0..1 \n -m_joueur2" JHumain : est composée de>
+
 
 @enduml

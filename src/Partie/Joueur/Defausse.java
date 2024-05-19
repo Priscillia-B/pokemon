@@ -22,4 +22,10 @@ public class Defausse {
     {
         return m_defausse.size();
     }
+
+    @Override
+    public String toString()
+    {
+        return "";
+    }
 }
