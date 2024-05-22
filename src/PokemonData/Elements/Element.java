@@ -24,3 +24,4 @@ public abstract class Element {
         return (toString().equals(autre.toString()));
     }
 }
+    
