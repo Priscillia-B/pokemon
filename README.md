@@ -1,4 +1,4 @@
-# POOkemon Project
+xx# POOkemon Project
 
 On souhaite développer une application pour **un nouveau un jeu Pokémon**.
 C'est un jeu à **deux joueurs** où les dresseurs s'affrontent en plaçant sur leur terrain différents Pokémons.

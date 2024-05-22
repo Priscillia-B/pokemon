@@ -53,8 +53,8 @@ public class JRobot extends Joueur {
         for(int i = 0; i < getNbrPokeTerrain(); i++)
         {
             Pokemon attaquant = getPokeSurTerrain(i);
-            int numCible = determinerCible(attaquant);
-            Pokemon cible = getPokeSurTerrain(numCible);
+            int numCible = ennemi.determinerCible(attaquant);
+            Pokemon cible = ennemi.getPokeSurTerrain(numCible);
 
             attaquant.attaquer(cible);
 
