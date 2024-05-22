@@ -72,22 +72,19 @@ public class Terrain {
 
         if(compteurPoke != 3)
         {
-            for(int k = 0 ; k < compteurPoke ; k++)
+            for(int k = 0 ; k < 3-compteurPoke ; k++)
             {
-                System.out.println("");
-                for(int j = 0 ; j < 3 ; j++ )
+                System.out.print("▌");
+                for(int i = 0 ; i < 34 ; i++)
                 {
-                    System.out.print("▌");
-                    for(int i = 0 ; i < 34 ; i++)
-                    {
-                        System.out.print(" ");
-                    }
-                    System.out.print(" ▌");
-                    System.out.print("\t\t");
+                    System.out.print(" ");
                 }
+                System.out.print(" ▌");                    
+                System.out.print("\t\t");
+            
             }
         }
-
+        
         for(int k = 0 ; k < 2 ; k++)
         {
             System.out.println("");
@@ -130,19 +127,16 @@ public class Terrain {
 
         if(compteurPoke != 3)
         {
-            for(int k = 0 ; k < compteurPoke ; k++)
+            for(int k = 0 ; k < 3-compteurPoke ; k++)
             {
-                System.out.println("");
-                for(int j = 0 ; j < 3 ; j++ )
+                System.out.print("▌");
+                for(int i = 0 ; i < 34 ; i++)
                 {
-                    System.out.print("▌");
-                    for(int i = 0 ; i < 34 ; i++)
-                    {
-                        System.out.print(" ");
-                    }
-                    System.out.print(" ▌");
-                    System.out.print("\t\t");
+                    System.out.print(" ");
                 }
+                System.out.print(" ▌");                    
+                System.out.print("\t\t");
+            
             }
         }
             
@@ -174,19 +168,16 @@ public class Terrain {
 
         if(compteurPoke != 3)
         {
-            for(int k = 0 ; k < compteurPoke ;k++)
+            for(int k = 0 ; k < 3-compteurPoke ; k++)
             {
-                System.out.println("");
-                for(int j = 0 ; j < 3 ; j++ )
+                System.out.print("▌");
+                for(int i = 0 ; i < 34 ; i++)
                 {
-                    System.out.print("▌");
-                    for(int i = 0 ; i < 34 ; i++)
-                    {
-                        System.out.print(" ");
-                    }
-                    System.out.print(" ▌");
-                    System.out.print("\t\t");
+                    System.out.print(" ");
                 }
+                System.out.print(" ▌");                    
+                System.out.print("\t\t");
+            
             }
         }
 
