@@ -91,13 +91,13 @@ public class JHumain extends Joueur {
         Scanner sc = new Scanner(System.in);
         int attaquesEffectuees = 0;
         ArrayList<Pokemon> dejaAttaque = new ArrayList<>();
-        while(attaquesEffectuees < getNbrPokeTerrain()) {
+        while(attaquesEffectuees < getNbrPokeTerrain() && ennemi.getNbrPokeTerrain() > 0) {
             try {
                 System.out.println("Veuillez sélectionner le numéro du Pokémon qui va attaquer");
-                Pokemon attaquant = getPokeSurTerrain(sc.nextInt());
+                Pokemon attaquant = getPokeSurTerrain(sc.nextInt() - 1);
 
                 System.out.println("Veuillez sélectionner le numéro du Pokémon à attaquer");
-                int numCible = sc.nextInt();
+                int numCible = sc.nextInt() - 1;
                 Pokemon cible = ennemi.getPokeSurTerrain(numCible);
 
                 if(!dejaAttaque.contains(attaquant)) {

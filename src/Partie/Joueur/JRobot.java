@@ -62,6 +62,11 @@ public class JRobot extends Joueur {
             {
                 ennemi.pokeKO(numCible);
             }
+
+            if(ennemi.getNbrPokeTerrain() == 0)
+            {
+                break;
+            }
         }
     }
 
