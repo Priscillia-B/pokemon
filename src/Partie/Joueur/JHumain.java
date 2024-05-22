@@ -97,12 +97,18 @@ public class JHumain extends Joueur {
                 Pokemon attaquant = getPokeSurTerrain(sc.nextInt());
 
                 System.out.println("Veuillez sélectionner le numéro du Pokémon à attaquer");
-                Pokemon cible = ennemi.getPokeSurTerrain(sc.nextInt());
+                int numCible = sc.nextInt();
+                Pokemon cible = ennemi.getPokeSurTerrain(numCible);
 
                 if(!dejaAttaque.contains(attaquant)) {
                     attaquant.attaquer(cible);
                     attaquesEffectuees++;
                     dejaAttaque.add(attaquant);
+
+                    if(cible.estKO())
+                    {
+                        ennemi.pokeKO(numCible);
+                    }
                 }
             } catch (java.lang.IndexOutOfBoundsException e) {
                 System.out.println("Le numéro indiqué n'est pas valide");

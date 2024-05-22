@@ -17,5 +17,9 @@ public abstract class Joueur {
     public abstract boolean mainEstVide();
     public abstract Deck getDeck();
     public abstract Defausse getDefausse();
-   
+
+    public boolean aPerdu()
+    {
+        return (getNbrPokeTerrain() == 0 && mainEstVide());
+    }
 }

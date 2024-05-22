@@ -65,9 +65,27 @@
                 afficherPartie();
                 m_joueur1.attaquer(m_joueur2);
 
+                if(m_joueur2.aPerdu())
+                {
+                    annonceGagnant(m_joueur1);
+                    break;
+                }
+
+                System.out.println("\t\t\t\t\t\t\tC'est au tour de " + m_joueur2.getNom() + "\n");
+                m_joueur2.pioche();
+                m_joueur2.remplirTerrain();
+                afficherPartie();
+                m_joueur2.attaquer(m_joueur1);
+
+                if(m_joueur1.aPerdu())
+                {
+                    annonceGagnant(m_joueur2);
+                    break;
+                }
+
                 tour++;
                 
-                if(tour == 3)
+                if(tour == 100)
                 {
                     estEnCours = false;
                 }
@@ -89,5 +107,6 @@
         private void annonceGagnant(Joueur gagnant)
         {
             //petite fonction pour afficher la fin de partie et le gagnant
+            System.out.println("\n\n\t\t\t\t\t\t\t\tLe gagnant est : " + gagnant.getNom());
         }
     }
