@@ -111,11 +111,13 @@ public class JHumain extends Joueur {
                         ennemi.pokeKO(numCible);
                     }
                 }
-            } catch (java.lang.IndexOutOfBoundsException e) {
-                System.out.println("Le numéro indiqué n'est pas valide");
-            } catch (java.util.InputMismatchException e) {
+            }
+            catch (java.util.InputMismatchException e) {
                 System.out.println("!! Veuillez entrer un nombre !!");
                 sc.nextLine();
+            }
+            catch (java.lang.IndexOutOfBoundsException e) {
+                System.out.println("Le numéro indiqué n'est pas valide");
             }
         }
     }
