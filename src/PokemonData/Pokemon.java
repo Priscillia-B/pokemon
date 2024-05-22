@@ -1,0 +1,125 @@
+package PokemonData;
+
+import PokemonData.Elements.*;
+import java.util.ArrayList;
+import java.util.Random;
+
+/*
+Classe d'un Pokémon contenant son nom, points de vie, attaque et Element afin d'interagir avec d'autres.
+@member nom : Nom du Pokémon
+@member pv : Nombre de points de vie (entier), Pokémon considéré KO si ≤ 0
+@member att : Puissance d'attaque du Pokémon, entier strictement positif
+@member element : Élément du Pokémon déterminant son affinité envers un autre élément.
+*/
+public class Pokemon {
+    private String m_nom;
+    private int m_pv;
+    private int m_att;
+    private Element m_element;
+
+    /**
+     * Créé un nouveau Pokémon avec toutes ses informations indiquées
+     * @param nom : Nom du Pokémon
+     * @param vie : Nombre de points de vie strictement positif
+     * @param attaque : Puissance d'attaque du Pokémon strictement positif
+     * @param element : Élément du Pokémon
+     */
+    public Pokemon(String nom, int vie, int attaque, Element element)
+    {
+        m_nom = nom;
+        m_pv = vie;
+        m_att = attaque;
+        m_element = element;
+    }
+
+    /**
+     * Créé un nouveau Pokémon à partir de son nom, avec des stats aléatoires.
+     * @param nom : Nom du Pokémon
+     */
+    public Pokemon(String nom)
+    {
+        Random r = new Random();
+        ArrayList<Element> elements = new ArrayList <>();
+        elements.add(new Feu());
+        elements.add(new Eau());
+        elements.add(new Air());
+        elements.add(new Terre());
+
+        m_nom = nom;
+        m_pv = 100 + r.nextInt(11) * 10;
+        m_att = (r.nextInt(4) + 1) * 10;
+        m_element = elements.get(r.nextInt(elements.size()));
+    }
+
+    /**
+     * Permet d'attaquer un autre Pokémon pour baisser ses PV
+     *
+     * @param cible : Pokémon à attaquer
+     * @return true si la cible a été mise KO
+     */
+    public void attaquer(Pokemon cible)
+    {
+        int puissance = (m_att + avantage(cible));
+        cible.recevoirAttaque(puissance);
+    }
+
+    /**
+     * S'active quand un autre Pokémon attaque celui-ci pour mettre à jour ses PV en fonction des avantages d'éléments
+     * @param puissance : Puissance d'attaque de l'attaquant
+     * @return true si le Pokémon a été mis KO
+     */
+    private void recevoirAttaque(int puissance)
+    {
+        m_pv -= puissance;
+    }
+
+    public boolean estKO()
+    {
+        return m_pv <= 0;
+    }
+    
+    public String getNom()
+    {
+        return m_nom;
+    }
+
+    public String getElement()
+    {
+        return m_element.toString();
+    }
+
+    public int getPV()
+    {
+        return m_pv;
+    }
+
+    public int getAttaque()
+    {
+        return m_att;
+    }
+
+    public int avantage(Pokemon cible)
+    {
+        if(m_element.getAvantage().equals(cible.m_element))
+        {
+            return 10;
+        }
+        else if(m_element.getDesavantage().equals(cible.m_element))
+        {
+            return -10;
+        }
+        else {
+            return 0;
+        }
+    }
+        
+
+    /**
+     * Créé un String contenant les informations d'un Pokémon
+     * @return : String des informations
+     */
+    @Override
+    public String toString() {
+        return m_nom + " : type " + m_element.toString() + ", " + m_pv + "PV, " + m_att + " de puissance";
+    }
+}
