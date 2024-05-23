@@ -101,15 +101,15 @@
 
         private void afficherPartie()
         {
-            System.out.println("Pioche  : " + m_joueur1.getDeck().getNbrDeck() + " pokemons");
-            System.out.println("Défausse  : " + m_joueur1.getDefausse().getNbrDefausse() + " pokemons");
-            m_joueur1.getTerrain().afficheTerrain();
+            System.out.println("Pioche  : " + m_joueur1.getNbrDeck() + " pokemons");
+            System.out.println("Défausse  : " + m_joueur1.getNbrDefausse() + " pokemons");
+            m_joueur1.afficherTerrain();
             System.out.println("\t\t\t\t\t\t\t\t" + m_joueur1.getNom());
             for(int i = 0; i <133; i++ ) System.out.print("▃");
             System.out.println("\n\n\t\t\t\t\t\t\t\t" + m_joueur2.getNom());
-            m_joueur2.getTerrain().afficheTerrain();
-            System.out.println("Pioche  : " + m_joueur2.getDeck().getNbrDeck() + " pokemons");
-            System.out.println("Défausse  : " + m_joueur2.getDefausse().getNbrDefausse() + " pokemons\n\n");
+            m_joueur2.afficherTerrain();
+            System.out.println("Pioche  : " + m_joueur2.getNbrDeck() + " pokemons");
+            System.out.println("Défausse  : " + m_joueur2.getNbrDefausse() + " pokemons\n\n");
             m_joueur1.afficherMain();
         }
 

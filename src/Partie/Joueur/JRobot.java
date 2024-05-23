@@ -5,44 +5,17 @@ import PokemonData.Pokemon;
 import java.util.Random;
 
 public class JRobot extends Joueur {
-    private String m_nom;
-    private Deck m_deck;
-    private MainJoueur m_enMain;
-    private Defausse m_defausse;
-    private Terrain m_pokeEnJeu;
 
     public JRobot(String nom, int nbrCartesInit)
     {
-        m_nom = nom;
-        m_deck = new Deck(nbrCartesInit);
-        m_enMain = new MainJoueur();
-        m_defausse = new Defausse();
-        m_pokeEnJeu = new Terrain();
-        pioche();
-        remplirTerrain();
-    }
-
-    /**
-     * Fais "piocher" (transfert de Pokémon depuis le deck vers la main) jusqu'à ce qu'il ait 5 cartes en main
-     * @return le nombre de cartes piochées (0 si aucune carte)
-     */
-    public int pioche()
-    {
-        int carte_piochees = 0;
-        while(!m_enMain.estPleine() && !m_deck.estVide())
-        {
-            m_enMain.ajoutCarte(m_deck.pioche());
-            carte_piochees++;
-        }
-
-        return carte_piochees;
+        super(nom, nbrCartesInit);
     }
 
     @Override
     public int remplirTerrain() {
         int nbrPokePoses = 0;
-        while(m_pokeEnJeu.getNbrPoke() < 3 && !m_enMain.estVide()) {
-            m_pokeEnJeu.ajoutPoke(m_enMain.poseCarte(0));
+        while(getNbrPokeTerrain() < 3 && !mainEstVide()) {
+            placerPoke(0);
             nbrPokePoses++;
         }
         return nbrPokePoses;
@@ -78,7 +51,7 @@ public class JRobot extends Joueur {
         int numCible = -1;
         for(int i = 0; i < getNbrPokeTerrain(); i++)
         {
-            Pokemon ciblePotentielle = m_pokeEnJeu.getPoke(i);
+            Pokemon ciblePotentielle = getPokeSurTerrain(i);
             int avantagePotentiel = attaquant.avantage(ciblePotentielle);
             Random rnd = new Random();
             if(avantagePotentiel > avantageCible || (avantagePotentiel == avantageCible && ciblePotentielle.getPV() < vieCible))
@@ -95,73 +68,5 @@ public class JRobot extends Joueur {
         }
 
         return numCible;
-    }
-
-    /**
-     * Permet de récupérer un Pokémon sur le terrain du joueur (pour l'attaquer par exemple)
-     * @param num
-     * @return
-     */
-    @Override
-    public Pokemon getPokeSurTerrain(int num)
-    {
-        return m_pokeEnJeu.getPoke(num);
-    }
-
-    @Override
-    void pokeKO(int num)
-    {
-        Pokemon poke = m_pokeEnJeu.pokeKO(num);
-
-        m_defausse.ajouterCarte(poke);
-        System.out.println("Pokemon envoyé dans la défausse ! ");
-    }
-
-    @Override
-    public boolean mainEstVide()
-    {
-        return m_enMain.estVide();
-    }
-
-    @Override
-    public void afficherMain()
-    {
-        System.out.println(m_enMain);
-    }
-
-    @Override
-    public Terrain getTerrain()
-    {
-        return m_pokeEnJeu;
-    }
-
-    @Override
-    public int getNbrPokeTerrain() {
-        return m_pokeEnJeu.getNbrPoke();
-    }
-
-    @Override
-    public String getNom()
-    {
-        return m_nom;
-    }
-
-    @Override
-    public Deck getDeck()
-    {
-        return m_deck;
-    }
-
-    @Override
-    public Defausse getDefausse()
-    {
-        return m_defausse;
-    }
-
-    @Override
-    public String toString()
-    {
-        return "Faire les toString des différentes classes d'abord";
-        //return "Nom du joueur : " + m_nom + "\n\nDeck : \n" + afficherDeck() + "\n\nEn main : \n" + afficherMain() + "\n\nLa défausse : \n" + afficherDefausse();
     }
 }
