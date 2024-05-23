@@ -34,10 +34,8 @@ public class Terrain {
     public void afficheTerrain()
     {   
         int compteurPoke = 0;
-        System.out.println("");
-        System.out.println("");
-        System.out.println("");
-        
+        System.out.println("\n\n");
+    
         for (int i = 0; i < 3; i++) 
         {
             for (int j = 0; j < 18; j++) 
@@ -70,20 +68,7 @@ public class Terrain {
             compteurPoke++;
         }
 
-        if(compteurPoke != 3)
-        {
-            for(int k = 0 ; k < 3-compteurPoke ; k++)
-            {
-                System.out.print("▌");
-                for(int i = 0 ; i < 34 ; i++)
-                {
-                    System.out.print(" ");
-                }
-                System.out.print(" ▌");                    
-                System.out.print("\t\t");
-            
-            }
-        }
+        afficheBordureSiPasDePokemon(compteurPoke);
         
         for(int k = 0 ; k < 2 ; k++)
         {
@@ -125,20 +110,7 @@ public class Terrain {
             compteurPoke++;         
         }
 
-        if(compteurPoke != 3)
-        {
-            for(int k = 0 ; k < 3-compteurPoke ; k++)
-            {
-                System.out.print("▌");
-                for(int i = 0 ; i < 34 ; i++)
-                {
-                    System.out.print(" ");
-                }
-                System.out.print(" ▌");                    
-                System.out.print("\t\t");
-            
-            }
-        }
+        afficheBordureSiPasDePokemon(compteurPoke);
             
         compteurPoke = 0;
         System.out.println("");
@@ -163,23 +135,9 @@ public class Terrain {
             System.out.print("\t\t"); // et ça 
 
             compteurPoke  ++;
-  
         }
 
-        if(compteurPoke != 3)
-        {
-            for(int k = 0 ; k < 3-compteurPoke ; k++)
-            {
-                System.out.print("▌");
-                for(int i = 0 ; i < 34 ; i++)
-                {
-                    System.out.print(" ");
-                }
-                System.out.print(" ▌");                    
-                System.out.print("\t\t");
-            
-            }
-        }
+        afficheBordureSiPasDePokemon(compteurPoke);
 
         System.out.println("");
         for(int j = 0 ; j < 3 ; j++ )
@@ -203,9 +161,25 @@ public class Terrain {
             System.out.print("\t\t");
         }
 
-        System.out.println("");
-        System.out.println("");
-        System.out.println("");
+        System.out.println("\n\n");
+    }
+
+    private void afficheBordureSiPasDePokemon(int compteur)
+    {
+        if(compteur != 3)
+        {
+            for(int k = 0 ; k < 3-compteur ; k++)
+            {
+                System.out.print("▌");
+                for(int i = 0 ; i < 34 ; i++)
+                {
+                    System.out.print(" ");
+                }
+                System.out.print(" ▌");                    
+                System.out.print("\t\t");
+            
+            }
+        }
     }
 
     public Pokemon getPoke(int num)
