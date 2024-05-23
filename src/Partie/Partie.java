@@ -26,7 +26,8 @@
 
         public Partie(String nomJoueur)
         {
-            initJoueurs(nomJoueur, "Bot");
+            //initJoueurs(nomJoueur, "Bot");
+            initRobots();
 
             lancerPartie();
         }
@@ -49,6 +50,12 @@
                 m_joueur1 = new JRobot(nomDeuxiemeJoueur, 20);
                 m_joueur2 = new JHumain(nomPremierJoueur, 21);
             }
+        }
+
+        private void initRobots()
+        {
+            m_joueur1 = new JRobot("Bot1", 20);
+            m_joueur2 = new JRobot("Bot2", 21);
         }
 
         public void lancerPartie()
