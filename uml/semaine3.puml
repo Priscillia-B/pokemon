@@ -1,0 +1,225 @@
+@startuml
+skinparam groupInheritance 2
+
+package PokemonData
+{
+    class Pokemon
+    {
+        - m_nom : String
+        - m_pv : Integer
+        - m_att : Integer
+        
+        + <<Create>> Pokemon(nom : String, vie : Integer, attaque : Integer)
+        + <<Create>> Pokemon(nom : String)
+        + attaquer(cible : Pokemon)
+        - recevoirAttaque(puissance : Integer, element : String)
+        + estKO() : Boolean
+        + avantage(cible : Pokemon) : Integer
+        + getNom() : String
+        + getElement() : String
+        + getPV() : Integer
+        + getPV() : Integer
+        + getAttaque() : Integer
+        + avantage(cible : Pokemon) : Integer
+        + toString() : String
+    }
+    
+    package Elements
+    {
+        abstract class Element
+        {
+            + {abstract} getAvantage() : Element
+            + {abstract} getDesavantage() : Element
+            + {abstract} toString() : String
+            + equals(autre : Element) : Boolean
+        }
+        
+        class Terre
+        {
+            + getAvantage() : Element
+            + getDesavantage() : Element
+            + toString() : String
+        }
+    
+        class Eau
+        {
+            + getAvantage() : Element
+            + getDesavantage() : Element
+            + toString() : String
+        }
+        
+        class Feu
+        {
+            + getAvantage() : Element
+            + getDesavantage() : Element
+            + toString() : String
+        }
+        
+        class Air
+        {
+            + getAvantage() : Element
+            + getDesavantage() : Element
+            + toString() : String
+        }
+    }
+
+    package Pouvoirs
+    {
+        class Pouvoir
+        {
+            m_numJoueur : int
+        }
+    }
+}
+
+package Partie
+{
+    class partie
+    {
+        + <<Create>> Partie()
+        + <<Create>> Partie(nomJoueur : String)
+        - initJoueurs(nomPremierJoueur : String, nomDeuxiemeJoueur : String)
+        + lancerPartie()
+        + getUtilisateur(numJoueur : Integer)
+        + getEnnemi(numJoueur : Integer)
+        - annonceGagnant(gagnant : Joueur)
+    }
+
+    package Joueur
+    {
+        abstract class joueur
+        {   
+            + {abstract} remplirTerrain() : Integer
+            + {abstract} getPokeSurTerrain() : Pokemon
+            ~ {abstract} pokeKO(num : Integer)
+            + {abstract} getNom() : String
+            + {abstract} pioche() : Integer
+            + {abstract} afficherMain() 
+            + {abstract} attaquer(ennemi : Joueur)
+            + {abstract} getTerrain() : Terrain
+            + {abstract} getNbrPokeTerrain() : Integer
+            # {abstract} determinerCible(attaquant : Pokemon)
+            + {abstract} mainEstVide() : Boolean
+            + {abstract} getDeck() : Deck
+            + {abstract} getDefausse() : Defausse;
+        }
+
+        class JHumain 
+        {
+            - m_nom : String
+
+            + <<Create>> Joueur(nom : String, nbrCartesInit : Integer)
+            + pioche() : Integer
+            + remplirTerrain() : Integer
+            - choixPokePoser() : Integer
+            + attaquer(ennemi : Joueur)
+            # determinerCible(attaquant : Pokemon) : Integer
+            + getPokeSurTerrain(num : Integer) : Pokemon
+            ~ pokeKO(num : Integer) : Integer
+            + mainEstVide() : Boolean
+            + afficherMain() 
+            + getNom() : String
+            + getTerrain() : Terrain
+            + getNbrPokeTerrain() : Integer
+            + getDeck() : Deck
+            + getDefausse() : Defausse
+            + toString() : String
+        }
+
+        class JRobot 
+        {
+            + <<Create>> Joueur(nom : String, nbrCartesInit : Integer)
+            + pioche()
+            + remplirTerrain() : Integer
+            + attaquer(ennemi : Joueur)
+            # determinerCible(attaquant : Pokemon)
+            + getPokeSurTerrain(num : Integer) : Pokemon
+            ~ pokeKO(num : Integer) : Integer
+            + mainEstVide() : Boolean
+            + afficherMain()
+            + getTerrain() : Terrain
+            + getNbrPokeTerrain() : Integer
+            + getNom() : String
+            + getDeck() : Deck
+            + getDefausse() : Defausse
+            +toString() : String
+        }
+
+        class Deck
+        {
+            + <<Create>> Deck(nbrCartesInit : Integer)
+            - remplirDeck(nbrCartesInit : Integer) : Pokemon[*]
+            ~ pioche() : Pokemon
+            ~ estVide() : Boolean
+            + getNbrDeck() : Integer
+            + toString() : String
+        }
+
+        class MainJoueur
+        {
+            + <<Create>> MainJoueur()
+            ~ ajoutCarte(poke : Pokemon)
+            ~ poseCarte(num : Integer) : Pokemon
+            ~ estPleine() : Boolean
+            ~ estVide() : Boolean
+            + toString() : String
+        }
+
+        class Terrain
+        {
+            + <<Create>> Terrain()
+            + getNbrPoke() : Integer
+            ~ ajoutPoke(poke : Pokemon) 
+            ~ pokeKo(num : Integer) : Pokemon
+            + afficheTerrain()
+            + getPoke(num : Integer) : Pokemon
+            + toString() : String
+        }
+
+        class Defausse
+        {
+            + <<Create>> Defausse()
+            ~ ajouterCarte(poke : Pokemon)
+            + getNbrDefausse() : Integer
+            + toString() : String
+        }
+    }
+}
+
+
+
+Terre -u-|>  Element
+Eau -u-|>  Element
+Feu -u-|>  Element
+Air -u-|>  Element
+
+JHumain -u-|> joueur
+JRobot -u-|> joueur
+
+Pokemon "*" o----> "1\n - m_element" Element : a une affinité pour >
+Pokemon "*" o--r--> "1\n - m_pouvoir" Pouvoir : possède >
+
+Deck "*" o--> "1\n -m_deck" Pokemon : appartient >
+Defausse "*" o--> "1\n -m_defausse" Pokemon : appartient >
+
+JHumain "*" o----> "0..21  \n- m_deck\n" Deck :  contient >
+JHumain "*" o----> "0..5 \n - m_enMain" MainJoueur : contient >
+JHumain "*" o----> "\t0..21 \n - m_defausse\n" Defausse : contient >
+JHumain "*" o----> "\t0..21 \n - m_pokeEnJeu\n" Terrain : contient >
+
+JRobot "*" o----> "0..21  \n- m_deck\n" Deck :  contient >
+JRobot "*" o----> "0..5 \n - m_enMain" MainJoueur : contient >
+JRobot "*" o----> "\t0..21 \n - m_defausse\n" Defausse : contient >
+JRobot "*" o----> "\t0..21 \n - m_pokeEnJeu\n" Terrain : contient >
+
+MainJoueur "*" o----> "0..5\n -m_main" Pokemon : possède >
+
+Pouvoir "*" o----> "1\n -m_utilisateur" partie : est utilisé dans >
+
+Terrain "*" o----> "0..3 \n -m_poke\n" Pokemon : accueil > 
+
+partie "*" o---> "0..1 \n -m_joueur1" joueur : est composée de > 
+partie "*" o---> "0..1 \n -m_joueur2" joueur : est composée de >
+
+
+@enduml
