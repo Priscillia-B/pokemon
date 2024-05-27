@@ -8,6 +8,27 @@ public abstract class Pouvoir {
     private int m_numJoueur;
     private Partie m_utilisateur;
 
+    public Pouvoir()
+    {
+        m_numJoueur = -1;
+        m_utilisateur = null;
+    }
+
+    public Pouvoir(Partie partie, int numJoueur)
+    {
+        m_utilisateur = partie;
+        m_numJoueur = numJoueur;
+    }
+
+    public void initPouvoir(Partie partie, int numJoueur)
+    {
+        if(m_numJoueur == -1)
+        {
+            m_numJoueur = numJoueur;
+            m_utilisateur = partie;
+        }
+    }
+
     public abstract void utiliserPouvoir();
     
     public String toString()

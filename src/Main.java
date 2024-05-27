@@ -20,5 +20,6 @@ public class Main
     //System.out.println(tiplouf + "\n\n");
 
     Partie partie = new Partie("Samuel");
+    partie.lancerPartie();
   }
 }

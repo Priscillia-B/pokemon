@@ -1,7 +1,12 @@
 package PokemonData;
 
+import Partie.Partie;
 import PokemonData.Elements.*;
+import PokemonData.Pouvoirs.Pouvoir;
+import PokemonData.Pouvoirs.Resistance;
+
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 
 /*
@@ -16,6 +21,10 @@ public class Pokemon {
     private int m_pv;
     private int m_att;
     private Element m_element;
+    private Pouvoir m_pouvoir;
+
+    private static ArrayList<Pouvoir> m_listePouvoirs = new ArrayList<Pouvoir>(Arrays.asList(new Resistance(), new Resistance()));
+    private final static int PROBAPOUVOIR = 20;
 
     /**
      * Créé un nouveau Pokémon avec toutes ses informations indiquées
@@ -30,13 +39,14 @@ public class Pokemon {
         m_pv = vie;
         m_att = attaque;
         m_element = element;
+        m_pouvoir = null;
     }
 
     /**
      * Créé un nouveau Pokémon à partir de son nom, avec des stats aléatoires.
      * @param nom : Nom du Pokémon
      */
-    public Pokemon(String nom)
+    public Pokemon(String nom, Partie partie, int numJoueur)
     {
         Random r = new Random();
         ArrayList<Element> elements = new ArrayList <>();
@@ -49,6 +59,24 @@ public class Pokemon {
         m_pv = 100 + r.nextInt(11) * 10;
         m_att = (r.nextInt(4) + 1) * 10;
         m_element = elements.get(r.nextInt(elements.size()));
+        genererPouvoir(partie, numJoueur);
+    }
+
+    private void genererPouvoir(Partie partie, int numJoueur)
+    {
+        Random rnd = new Random();
+
+        if(rnd.nextInt(100) < PROBAPOUVOIR && !m_listePouvoirs.isEmpty())
+        {
+            int numPouvoir = rnd.nextInt(m_listePouvoirs.size());
+            m_pouvoir = m_listePouvoirs.get(numPouvoir);
+            m_pouvoir.initPouvoir(partie, numJoueur);
+            m_listePouvoirs.remove(numPouvoir);
+        }
+        else
+        {
+            m_pouvoir = null;
+        }
     }
 
     /**

@@ -2,9 +2,9 @@ package PokemonData.Pouvoirs;
 
 public class Resistance extends Pouvoir {
 
-    public Pouvoir()
+    public Resistance()
     {
-
+        super();
     }
 
     public void utiliserPouvoir()

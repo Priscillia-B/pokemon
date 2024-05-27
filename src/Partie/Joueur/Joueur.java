@@ -1,5 +1,6 @@
 package Partie.Joueur;
 
+import Partie.Partie;
 import PokemonData.Pokemon;
 
 import java.util.Random;
@@ -18,10 +19,10 @@ public abstract class Joueur {
      * Créé un nouveau Joueur avec un pseudo, initialisation de ses Pokémon automatique
      * @param nom : pseudo du joueur
      */
-    public Joueur(String nom, int nbrCartesInit)
+    public Joueur(String nom, int nbrCartesInit, Partie partie, int numJoueur)
     {
         m_nom = nom;
-        m_deck = new Deck(nbrCartesInit);
+        m_deck = new Deck(nbrCartesInit, partie, numJoueur);
         m_enMain = new MainJoueur();
         m_defausse = new Defausse();
         m_pokeEnJeu = new Terrain();

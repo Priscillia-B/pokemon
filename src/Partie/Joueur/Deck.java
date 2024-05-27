@@ -1,5 +1,6 @@
 package Partie.Joueur;
 
+import Partie.Partie;
 import PokemonData.Pokemon;
 
 import java.io.File;
@@ -11,12 +12,12 @@ import java.util.Scanner;
 public class Deck {
     private ArrayList<Pokemon> m_deck;
 
-    public Deck(int nbrCartesInit)
+    public Deck(int nbrCartesInit, Partie partie, int numJoueur)
     {
-        m_deck = remplirDeck(nbrCartesInit);
+        m_deck = remplirDeck(nbrCartesInit, partie, numJoueur);
     }
 
-    private ArrayList<Pokemon> remplirDeck(int nbrCartesInit)
+    private ArrayList<Pokemon> remplirDeck(int nbrCartesInit, Partie partie, int numJoueur)
     {
         ArrayList<String> nomsPoke = new ArrayList<>();
         ArrayList<Pokemon> deck = new ArrayList <>();
@@ -39,7 +40,7 @@ public class Deck {
         for(int i = 0; i < nbrCartesInit ; i++) {
             int nbr_poke = r.nextInt(nomsPoke.size());
 
-            deck.add(new Pokemon(nomsPoke.get(nbr_poke)));
+            deck.add(new Pokemon(nomsPoke.get(nbr_poke), partie, numJoueur));
             nomsPoke.remove(nbr_poke);
         }
         return deck;

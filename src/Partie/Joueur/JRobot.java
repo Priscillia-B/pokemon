@@ -1,14 +1,15 @@
 package Partie.Joueur;
 
+import Partie.Partie;
 import PokemonData.Pokemon;
 
 import java.util.Random;
 
 public class JRobot extends Joueur {
 
-    public JRobot(String nom, int nbrCartesInit)
+    public JRobot(String nom, int nbrCartesInit, Partie partie, int numJoueur)
     {
-        super(nom, nbrCartesInit);
+        super(nom, nbrCartesInit, partie, numJoueur);
     }
 
     @Override

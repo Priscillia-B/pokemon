@@ -1,5 +1,6 @@
 package Partie.Joueur;
 
+import Partie.Partie;
 import PokemonData.Pokemon;
 
 import java.util.ArrayList;
@@ -16,9 +17,9 @@ Classe d'un joueur contenant ses cartes dans son deck, main, et défausse, avec 
  */
 public class JHumain extends Joueur {
 
-    public JHumain(String nom, int nbrCartesInit)
+    public JHumain(String nom, int nbrCartesInit, Partie partie, int numJoueur)
     {
-        super(nom, nbrCartesInit);
+        super(nom, nbrCartesInit, partie, numJoueur);
     }
 
 
