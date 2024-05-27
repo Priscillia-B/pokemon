@@ -59,7 +59,7 @@
         }
 
         public void lancerPartie()
-        {   //C'est pas fini et à corriger aussi ! (pour l'instant ce n'est pas fonctionnel à 100%)
+        {   
             boolean estEnCours = true;
             int tour = 1;
             while(estEnCours)
@@ -118,4 +118,5 @@
             //petite fonction pour afficher la fin de partie et le gagnant
             System.out.println("\n\n\t\t\t\t\t\t\t\tLe gagnant est : " + gagnant.getNom());
         }
+        
     }
