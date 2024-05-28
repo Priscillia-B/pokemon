@@ -8,6 +8,8 @@ package PokemonData
         - m_nom : String
         - m_pv : Integer
         - m_att : Integer
+        - m_defense : Integer
+        - m_soinPassif : Integer
         - {static} PROBAPOUVOIR : Integer
         
         + <<Create>> Pokemon(nom : String, vie : Integer, attaque : Integer, element : Element)
@@ -22,6 +24,9 @@ package PokemonData
         + getPV() : Integer
         + getAttaque() : Integer
         + avantage(cible : Pokemon) : Integer
+        + modifierDefense(modif : Integer)
+        + modifierAttaque(modif : Integer) 
+        + modifierSoin(modif : Integer)
         + toString() : String
     }
     
@@ -83,6 +88,7 @@ package Partie
     {
         + <<Create>> Partie()
         + <<Create>> Partie(nomJoueur : String)
+        + <<Create>> Partie(nomJ1 : String, nomJ2 : String)
         - initJoueurs(nomPremierJoueur : String, nomDeuxiemeJoueur : String)
         + lancerPartie()
         + getUtilisateur(numJoueur : Integer)
