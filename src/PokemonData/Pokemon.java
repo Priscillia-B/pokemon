@@ -19,14 +19,14 @@ Classe d'un Pokémon contenant son nom, points de vie, attaque et Element afin d
 @member element : Élément du Pokémon déterminant son affinité envers un autre élément.
 */
 public class Pokemon {
-    private String m_nom;
-    private int m_pvMax;
+    private final String m_nom;
+    private final int m_pvMax;
     private int m_pv;
-    private int m_att;
+    private final int m_att;
     private int m_defense = 0;
     private int m_modifAtt = 0;
     private int m_soinPassif = 0;
-    private Element m_element;
+    private final Element m_element;
     private Pouvoir m_pouvoir;
 
     private static ArrayList<Pouvoir> m_listePouvoirs = new ArrayList<Pouvoir>(Arrays.asList(new Resistance(), new FerveurGuerriere(), new Peur()));
@@ -171,6 +171,13 @@ public class Pokemon {
     public void modifierSoin(int modif)
     {
         m_soinPassif += modif;
+    }
+
+    public int soinTotal()
+    {
+        int pvSoignes = m_pvMax - m_pv;
+        m_pv = m_pvMax;
+        return pvSoignes;
     }
 
     /**

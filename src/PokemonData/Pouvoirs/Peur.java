@@ -7,7 +7,7 @@ import java.util.Scanner;
 public class Peur extends Pouvoir{
     public Peur()
     {
-        super();
+        super("Le Pokémon choisit un Pokémon du camp adverse. Jusqu'à la fin de la partie ou à la mort du Pokémon choisi, les attaques de celui-ci infligent 10 dégats de moins.");
     }
 
     @Override
