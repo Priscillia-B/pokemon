@@ -76,8 +76,28 @@ package PokemonData
             - m_numJoueur : Integer
             + <<Create>> Pouvoir(partie : Partie, numJoueur : Integer)
             + initPouvoir(partie : Partie, numJoueur : Integer)
+            + getPokeJoueur(numPoke : Integer) : Pokemon
+            + getPokeEnnemi(numPoke : Integer) : Pokemon
             + {abstract} utilisePouvoir()
             + toString() : Integer
+        }
+
+        class Resistance
+        {
+            + <<Create>> Resistance()
+            + utilisePouvoir() 
+        }
+
+        class Peur
+        {
+            + <<Create>> Peur()
+            + utilisePouvoir() 
+        }
+
+        class FerveurGuerriere
+        {
+            + <<Create>> FerveurGuerriere()
+            + utilisePouvoir() 
         }
     }
 }
@@ -186,9 +206,13 @@ Air -u-|>  Element
 JHumain --|> Joueur
 JRobot --|> Joueur
 
-Pokemon "*" o----> "1\n - m_element" Element : a une affinité pour >
-Pokemon "*" o--r--> "0..1\n - m_pouvoir" Pouvoir : possède >
-Pokemon "*" o--r--> "0..1 - m_listePouvoirs" Pouvoir : initialise >
+Resistance -u-|> Pouvoir
+Peur -u-|> Pouvoir
+FerveurGuerriere -u-|> Pouvoir
+
+Pokemon "*" o------> "1\n - m_element" Element : a une affinité pour >
+Pokemon "*" o------> "0..1\n - m_pouvoir" Pouvoir : possède >
+Pokemon "*" o------> "0..1 - m_listePouvoirs\n" Pouvoir : initialise >
 
 Deck "*" o--> "1\n -m_deck" Pokemon : appartient >
 Defausse "*" o--> "1\n -m_defausse" Pokemon : appartient >
