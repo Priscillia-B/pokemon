@@ -20,6 +20,7 @@ Classe d'un Pokémon contenant son nom, points de vie, attaque et Element afin d
 */
 public class Pokemon {
     private String m_nom;
+    private int m_pvMax;
     private int m_pv;
     private int m_att;
     private int m_defense = 0;
@@ -41,7 +42,8 @@ public class Pokemon {
     public Pokemon(String nom, int vie, int attaque, Element element)
     {
         m_nom = nom;
-        m_pv = vie;
+        m_pvMax = vie;
+        m_pv = m_pvMax;
         m_att = attaque;
         m_element = element;
         m_pouvoir = null;
@@ -61,7 +63,8 @@ public class Pokemon {
         elements.add(new Terre());
 
         m_nom = nom;
-        m_pv = 100 + r.nextInt(11) * 10;
+        m_pvMax = 100 + r.nextInt(11) * 10;
+        m_pv = m_pvMax;
         m_att = (r.nextInt(4) + 1) * 10;
         m_element = elements.get(r.nextInt(elements.size()));
         genererPouvoir(partie, numJoueur);
@@ -104,6 +107,15 @@ public class Pokemon {
     private void recevoirAttaque(int puissance)
     {
         m_pv -= (puissance - m_defense);
+    }
+
+    public void utiliserPouvoir()
+    {
+        if(m_pouvoir != null)
+        {
+            m_pouvoir.utiliserPouvoir();
+            m_pouvoir = null;
+        }
     }
 
     public boolean estKO()
