@@ -90,7 +90,7 @@ public class Pokemon {
      */
     public void attaquer(Pokemon cible)
     {
-        int puissance = (m_att + avantage(cible));
+        int puissance = (m_att + avantage(cible) + m_modifAtt);
         cible.recevoirAttaque(puissance);
     }
 
