@@ -8,9 +8,11 @@ package PokemonData
         - m_nom : String
         - m_pv : Integer
         - m_att : Integer
+        - {static} PROBAPOUVOIR : Integer
         
-        + <<Create>> Pokemon(nom : String, vie : Integer, attaque : Integer)
-        + <<Create>> Pokemon(nom : String)
+        + <<Create>> Pokemon(nom : String, vie : Integer, attaque : Integer, element : Element)
+        + <<Create>> Pokemon(nom : String, partie : Partie, numJoueur : Integer)
+        + genererPouvoir(partie : Partie, numJoueur : Integer)
         + attaquer(cible : Pokemon)
         - recevoirAttaque(puissance : Integer, element : String)
         + estKO() : Boolean
@@ -66,8 +68,11 @@ package PokemonData
     {
         abstract class Pouvoir
         {
-            m_numJoueur : int
-            + toString() : int
+            - m_numJoueur : Integer
+            + <<Create>> Pouvoir(partie : Partie, numJoueur : Integer)
+            + initPouvoir(partie : Partie, numJoueur : Integer)
+            + {abstract} utilisePouvoir()
+            + toString() : Integer
         }
     }
 }
@@ -91,7 +96,7 @@ package Partie
         {
             - m_nom : String
 
-            + <<Create>> Joueur(nom : String, nbrCartesInit : Integer)
+            + <<Create>> Joueur(nom : String, nbrCartesInit : Integer, partie : Partie, numJoueur : Integer)
             + {abstract} remplirTerrain() : Integer
             + {abstract} attaquer(ennemi : Joueur)
             + getPokeSurTerrain() : Pokemon
@@ -109,7 +114,7 @@ package Partie
 
         class JHumain 
         {
-            + <<Create>> JHumain(nom : String, nbrCartesInit : Integer)
+            + <<Create>> JHumain(nom : String, nbrCartesInit : Integer, numJoueur : Integer)
             + remplirTerrain() : Integer
             - choixPokePoser() : Integer
             + attaquer(ennemi : Joueur)
@@ -118,7 +123,7 @@ package Partie
 
         class JRobot 
         {
-            + <<Create>> JRobot(nom : String, nbrCartesInit : Integer)
+            + <<Create>> JRobot(nom : String, nbrCartesInit : Integer, partie : Partie, numJoueur : Integer)
             + remplirTerrain() : Integer
             + attaquer(ennemi : Joueur)
             +toString() : String
@@ -126,8 +131,8 @@ package Partie
 
         class Deck
         {
-            + <<Create>> Deck(nbrCartesInit : Integer)
-            - remplirDeck(nbrCartesInit : Integer) : Pokemon[*]
+            + <<Create>> Deck(nbrCartesInit : Integer, partie : Partie, numJoueur : Integer)
+            - remplirDeck(nbrCartesInit : Integer, partie : Partie, numJoueur : Integer) : Pokemon[*]
             ~ pioche() : Pokemon
             ~ estVide() : Boolean
             + getNbrDeck() : Integer
@@ -177,6 +182,7 @@ JRobot --|> Joueur
 
 Pokemon "*" o----> "1\n - m_element" Element : a une affinité pour >
 Pokemon "*" o--r--> "0..1\n - m_pouvoir" Pouvoir : possède >
+Pokemon "*" o--r--> "0..1 - m_listePouvoirs" Pouvoir : initialise >
 
 Deck "*" o--> "1\n -m_deck" Pokemon : appartient >
 Defausse "*" o--> "1\n -m_defausse" Pokemon : appartient >
