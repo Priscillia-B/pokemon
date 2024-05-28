@@ -6,9 +6,11 @@ package PokemonData
     class Pokemon
     {
         - m_nom : String
-        - m_pv : Integer
+        - m_pvMax : Integer
+        - m_pv: Integer
         - m_att : Integer
         - m_defense : Integer
+        - m_modifAtt : Integer
         - m_soinPassif : Integer
         - {static} PROBAPOUVOIR : Integer
         
