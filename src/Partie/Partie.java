@@ -3,6 +3,7 @@
     import Partie.Joueur.JHumain;
     import Partie.Joueur.JRobot;
     import Partie.Joueur.Joueur;
+    import PokemonData.Pokemon;
 
     import java.util.Random;
 
@@ -121,5 +122,28 @@
             //petite fonction pour afficher la fin de partie et le gagnant
             System.out.println("\n\n\t\t\t\t\t\t\t\tLe gagnant est : " + gagnant.getNom());
         }
-        
+
+        public Pokemon getPokeDuJoueur(int numJoueur, int numPoke)
+        {
+            if(numJoueur == 1)
+            {
+                return m_joueur1.getPokeSurTerrain(numPoke);
+            } else if (numJoueur == 2) {
+                return m_joueur2.getPokeSurTerrain(numPoke);
+            }
+            else
+                return null;
+        }
+
+        public Pokemon getPokeEnnemi(int numJoueur, int numPoke)
+        {
+            if(numJoueur == 1)
+            {
+                return m_joueur2.getPokeSurTerrain(numPoke);
+            } else if (numJoueur == 2) {
+                return m_joueur1.getPokeSurTerrain(numPoke);
+            }
+            else
+                return null;
+        }
     }

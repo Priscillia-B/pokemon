@@ -20,6 +20,9 @@ public class Pokemon {
     private String m_nom;
     private int m_pv;
     private int m_att;
+    private int m_defense = 0;
+    private int m_modifAtt = 0;
+    private int m_soinPassif = 0;
     private Element m_element;
     private Pouvoir m_pouvoir;
 
@@ -98,7 +101,7 @@ public class Pokemon {
      */
     private void recevoirAttaque(int puissance)
     {
-        m_pv -= puissance;
+        m_pv -= (puissance - m_defense);
     }
 
     public boolean estKO()
@@ -140,7 +143,21 @@ public class Pokemon {
             return 0;
         }
     }
-        
+
+    public void modifierDefense(int modif)
+    {
+        m_defense += modif;
+    }
+
+    public void modifierAttaque(int modif)
+    {
+        m_modifAtt += modif;
+    }
+
+    public void modifierSoin(int modif)
+    {
+        m_soinPassif += modif;
+    }
 
     /**
      * Créé un String contenant les informations d'un Pokémon
