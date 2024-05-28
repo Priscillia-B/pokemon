@@ -2,6 +2,8 @@ package PokemonData;
 
 import Partie.Partie;
 import PokemonData.Elements.*;
+import PokemonData.Pouvoirs.FerveurGuerriere;
+import PokemonData.Pouvoirs.Peur;
 import PokemonData.Pouvoirs.Pouvoir;
 import PokemonData.Pouvoirs.Resistance;
 
@@ -26,7 +28,7 @@ public class Pokemon {
     private Element m_element;
     private Pouvoir m_pouvoir;
 
-    private static ArrayList<Pouvoir> m_listePouvoirs = new ArrayList<Pouvoir>(Arrays.asList(new Resistance(), new Resistance()));
+    private static ArrayList<Pouvoir> m_listePouvoirs = new ArrayList<Pouvoir>(Arrays.asList(new Resistance(), new FerveurGuerriere(), new Peur()));
     private final static int PROBAPOUVOIR = 20;
 
     /**
