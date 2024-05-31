@@ -44,7 +44,7 @@ public abstract class Pouvoir {
 
     protected Pokemon getPokeEnnemi()
     {
-        return m_utilisateur.getPokeEnnemi(m_numJoueur, numPoke);
+        return RecupPartie.recupPokeEnnemi(m_numJoueur);
     }
 
     public abstract void utiliserPouvoir();

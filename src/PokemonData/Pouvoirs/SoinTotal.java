@@ -12,16 +12,7 @@ public class SoinTotal extends Pouvoir{
 
     @Override
     public void utiliserPouvoir() {
-        Scanner sc = new Scanner(System.in);
-        try {
-            System.out.println("Sélectionnez le numéro du Pokémon à soigner.");
-            int num_cible = sc.nextInt();
-            Pokemon receveur = getPokeJoueur(num_cible);
-            System.out.println("Le pokémon à récupéré " + receveur.soinTotal() + " points de vie"); ;
-        } catch (java.lang.IndexOutOfBoundsException e) {
-            System.out.println("Le numéro indiqué n'est pas valide");
-        } catch (java.util.InputMismatchException e) {
-            System.out.println("!! Veuillez entrer un nombre !!");
-        }
+        Pokemon receveur = getPokeJoueur();
+        receveur.soinTotal();
     }
 }
