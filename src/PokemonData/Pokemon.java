@@ -186,6 +186,17 @@ public class Pokemon {
         return pvSoignes;
     }
 
+    public String VerifEffetPouvoir()
+    {
+        if(m_defense != 0) return "Effet défense : " + m_defense;
+
+        else if (m_modifAtt != 0) return "Effet attaque : " + m_modifAtt;
+     
+        else if (m_soinPassif != 0) return "Effet soin : " + m_soinPassif;
+
+        else return "";
+    }
+
     /**
      * Créé un String contenant les informations d'un Pokémon
      * @return : String des informations
