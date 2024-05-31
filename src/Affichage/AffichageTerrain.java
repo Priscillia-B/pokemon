@@ -6,7 +6,7 @@ import PokemonData.Pokemon;
 
 public class AffichageTerrain {
     
-    public static void afficheTerrain(Terrain terrain)
+    public static void afficheTerrainJ(Terrain terrain)
     {   
         ArrayList<Pokemon> m_poke = terrain.getListePoke();
         int compteurPoke = 0;
@@ -142,7 +142,7 @@ public class AffichageTerrain {
         System.out.println("\n\n");
     }
 
-    private void afficheBordureSiPasDePokemon(int compteur)
+    private static void afficheBordureSiPasDePokemon(int compteur)
     {
         if(compteur != 3)
         {

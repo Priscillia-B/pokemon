@@ -13,7 +13,6 @@ public abstract class Joueur {
     private MainJoueur m_enMain;
     private Defausse m_defausse;
     private Terrain m_pokeEnJeu;
-    private AffichageTerrain m_affichageTerrain;
 
     public abstract int remplirTerrain();
     public abstract void attaquer(Joueur ennemi);
@@ -135,7 +134,7 @@ public abstract class Joueur {
 
     public void afficherTerrain()
     {
-        m_affichageTerrain.afficheTerrain(m_pokeEnJeu);
+        afficheTerrain(m_pokeEnJeu);
     }
 
     @Override
