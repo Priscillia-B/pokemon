@@ -5,12 +5,15 @@ import PokemonData.Pokemon;
 
 import java.util.Random;
 
+import Affichage.AffichageTerrain;
+
 public abstract class Joueur {
     private String m_nom;
     private Deck m_deck;
     private MainJoueur m_enMain;
     private Defausse m_defausse;
     private Terrain m_pokeEnJeu;
+    private AffichageTerrain m_affichageTerrain;
 
     public abstract int remplirTerrain();
     public abstract void attaquer(Joueur ennemi);
@@ -132,7 +135,7 @@ public abstract class Joueur {
 
     public void afficherTerrain()
     {
-        m_pokeEnJeu.afficheTerrain();
+        m_affichageTerrain.afficheTerrain(m_pokeEnJeu);
     }
 
     @Override
