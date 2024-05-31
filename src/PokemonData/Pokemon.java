@@ -140,6 +140,15 @@ public class Pokemon {
         return m_att;
     }
 
+    public String getNomPouvoir()
+    {
+        if(m_pouvoir != null)
+        {
+            return(m_pouvoir.getNom());
+        }
+        return "";
+    }
+
     public int avantage(Pokemon cible)
     {
         if(m_element.getAvantage().equals(cible.m_element))
