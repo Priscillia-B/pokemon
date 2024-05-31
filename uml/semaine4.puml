@@ -118,6 +118,12 @@ package Partie
         - annonceGagnant(gagnant : Joueur)
     }
 
+    class RecupPartie
+    {
+        + {static} recupPokeAllie(numJoueur : Integer) : Pokemon
+        + {static} recupPokeEnnemi(numJoueur : Integer) : Pokemon
+    }
+
     package Joueurs
     {
         abstract class Joueur
@@ -214,7 +220,7 @@ FerveurGuerriere -u-|> Pouvoir
 
 Pokemon "*" o------> "1\n - m_element" Element : a une affinité pour >
 Pokemon "*" o------> "0..1\n - m_pouvoir" Pouvoir : possède >
-Pokemon "*" o------> "0..1 - m_listePouvoirs\n" Pouvoir : initialise >
+Pokemon "*" o------> "* - m_listePouvoirs\n" Pouvoir : initialise >
 
 Deck "*" o--> "1\n -m_deck" Pokemon : appartient >
 Defausse "*" o--> "1\n -m_defausse" Pokemon : appartient >
@@ -226,12 +232,12 @@ Joueur "*" o----> "\t0..21 \n - m_pokeEnJeu\n" Terrain : contient >
 
 MainJoueur "*" o----> "0..5\n -m_main" Pokemon : possède >
 
-Pouvoir "*" *----> "1\n -m_utilisateur" partie : est utilisé dans >
-
 Terrain "*" o----> "0..3 \n -m_poke\n" Pokemon : accueil > 
 
 partie "*" o---> "1 \n -m_joueur1" Joueur : est composée de >
 partie "*" o---> "1 \n -m_joueur2" Joueur : est composée de >
+
+RecupPartie "*" o---> "1 \n - {static} m_partie" partie : cherche ses informations dans >
 
 
 @enduml

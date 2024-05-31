@@ -2,6 +2,7 @@ package PokemonData.Pouvoirs;
 
 import Partie.Joueur.Joueur;
 import Partie.Partie;
+import Partie.RecupPartie;
 import PokemonData.Pokemon;
 
 public abstract class Pouvoir {
@@ -36,12 +37,12 @@ public abstract class Pouvoir {
         }
     }
 
-    protected Pokemon getPokeJoueur(int numPoke)
+    protected Pokemon getPokeJoueur()
     {
-        return m_utilisateur.getPokeDuJoueur(m_numJoueur, numPoke);
+        return RecupPartie.recupPokeAllie(m_numJoueur);
     }
 
-    protected Pokemon getPokeEnnemi(int numPoke)
+    protected Pokemon getPokeEnnemi()
     {
         return m_utilisateur.getPokeEnnemi(m_numJoueur, numPoke);
     }

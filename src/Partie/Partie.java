@@ -16,16 +16,19 @@
         {
             m_joueur1 = new JRobot("Bot1", 20, this, 1);
             m_joueur2 = new JRobot("Bot2", 21, this, 2);
+            new RecupPartie(this);
         }
 
         public Partie(String nomJoueur)
         {
             initHumainContreRobot(nomJoueur);
+            new RecupPartie(this);
         }
 
         public Partie(String nomJ1, String nomJ2)
         {
             initJoueurs(nomJ1, nomJ2);
+            new RecupPartie(this);
         }
 
         /**
