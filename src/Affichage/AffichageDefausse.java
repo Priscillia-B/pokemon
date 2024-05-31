@@ -6,6 +6,6 @@ public class AffichageDefausse
 {   
     public AffichageDefausse()
     {
-
+        
     }
 }
