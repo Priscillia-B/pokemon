@@ -5,8 +5,9 @@ import Partie.Joueur.Terrain;
 import PokemonData.Pokemon;
 
 public class AffichageTerrain {
-    
-    public static void afficheTerrainJ(Terrain terrain)
+
+
+ public static void afficheTerrain(Terrain terrain)
     {   
         ArrayList<Pokemon> m_poke = terrain.getListePoke();
         int compteurPoke = 0;

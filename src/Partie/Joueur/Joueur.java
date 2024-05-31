@@ -134,7 +134,7 @@ public abstract class Joueur {
 
     public void afficherTerrain()
     {
-        afficheTerrain(m_pokeEnJeu);
+        AffichageTerrain.afficheTerrain(m_pokeEnJeu);
     }
 
     @Override
