@@ -101,6 +101,12 @@ package PokemonData
             + <<Create>> FerveurGuerriere()
             + utilisePouvoir() 
         }
+
+        class SoinTotal
+        {
+            + <<Create>> Resistance()
+            + utilisePouvoir()
+        }
     }
 }
 
@@ -217,10 +223,11 @@ JRobot --|> Joueur
 Resistance -u-|> Pouvoir
 Peur -u-|> Pouvoir
 FerveurGuerriere -u-|> Pouvoir
+SoinTotal -u-|> Pouvoir
 
 Pokemon "*" o------> "1\n - m_element" Element : a une affinité pour >
 Pokemon "*" o------> "0..1\n - m_pouvoir" Pouvoir : possède >
-Pokemon "*" o------> "* - m_listePouvoirs\n" Pouvoir : initialise >
+Pokemon "*" o------> "* - {static} m_listePouvoirs\n" Pouvoir : initialise >
 
 Deck "*" o--> "1\n -m_deck" Pokemon : appartient >
 Defausse "*" o--> "1\n -m_defausse" Pokemon : appartient >
@@ -238,6 +245,8 @@ partie "*" o---> "1 \n -m_joueur1" Joueur : est composée de >
 partie "*" o---> "1 \n -m_joueur2" Joueur : est composée de >
 
 RecupPartie "*" o---> "1 \n - {static} m_partie" partie : cherche ses informations dans >
+
+Pouvoir ..> RecupPartie :<<uses>>
 
 
 @enduml
