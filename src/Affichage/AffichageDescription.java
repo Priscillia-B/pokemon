@@ -10,9 +10,9 @@ public class AffichageDescription
 {   
     public static void afficherDescriptionsPouvoirs(Joueur joueur) 
     {   
-        if(joueur.getNbrPokeTerrain() > 0)
+        if(joueur.existePouvoirTerrain())
         {
-            System.out.println("\n Pouvoir sur le terrain : ");
+            System.out.println("\n Pouvoir sur le terrain : \n");
 
             for (int i = 0 ; i < joueur.getNbrPokeTerrain() ; i++) 
             {
@@ -23,9 +23,9 @@ public class AffichageDescription
             }
         }
         
-        if()
+        if(joueur.existePouvoirMain())
         {   
-            System.out.println("\n Pouvoir dans la main : ");
+            System.out.println("\n Pouvoir dans la main : \n");
             ArrayList<Pokemon> poke= joueur.getListeEnMainPoke();
 
             for (int j = 0 ; j < poke.size() ; j++)
