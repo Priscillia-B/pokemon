@@ -50,4 +50,16 @@ public class Terrain {
         }
         return terrain;
     }
+
+    public boolean existePouvoir()
+    {
+        for(Pokemon poke : m_poke)
+        {
+            if(poke.possedePouvoir())
+            {
+                return true;
+            }
+        }
+        return false;
+    }
 }

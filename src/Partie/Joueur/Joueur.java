@@ -103,6 +103,11 @@ public abstract class Joueur {
         return m_pokeEnJeu.getPoke(num);
     }
 
+    public boolean existePouvoirTerrain()
+    {
+        return m_pokeEnJeu.existePouvoir();
+    }
+
     public int getNbrDeck()
     {
         return m_deck.getNbrDeck();
@@ -116,6 +121,11 @@ public abstract class Joueur {
     public boolean mainEstVide()
     {
         return m_enMain.estVide();
+    }
+
+    public boolean existePouvoirMain()
+    {
+        return m_enMain.existePouvoir();
     }
 
     public boolean aPerdu()

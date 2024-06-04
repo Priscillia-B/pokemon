@@ -51,7 +51,36 @@ public class JHumain extends Joueur {
 
     @Override
     public void pouvoirs() {
+        boolean jPossedePouvoir = false;
+        for(int i = 0; i < getNbrPokeTerrain(); i++)
+        {
+            if(getPokeSurTerrain(i).possedePouvoir())
+            {
+                jPossedePouvoir = true;
+            }
+        }
+        //vérification dans la main
 
+        if(!jPossedePouvoir)
+        {
+            System.out.println("Aucun pouvoir à disposition.");
+            return;
+        }
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Souhaitez vous afficher les descriptions de vos pouvoirs ? o/n");
+        String reponse = "";
+        while(!reponse.equalsIgnoreCase("o") && !reponse.equalsIgnoreCase("oui") && !reponse.equalsIgnoreCase("n") && !reponse.equalsIgnoreCase("non"))
+        {
+            reponse = sc.nextLine();
+        }
+        if(reponse.equalsIgnoreCase("o") || reponse.equalsIgnoreCase("oui"))
+        {
+            //affichage descriptions
+        }
+
+        int choix = -1;
+        while()
     }
 
     /**

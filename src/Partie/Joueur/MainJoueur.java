@@ -34,6 +34,18 @@ public class MainJoueur {
         return m_main.isEmpty();
     }
 
+    public boolean existePouvoir()
+    {
+        for(Pokemon poke : m_main)
+        {
+            if(poke.possedePouvoir())
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public String toString() {
         if(estVide())
