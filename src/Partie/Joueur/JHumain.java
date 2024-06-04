@@ -22,8 +22,6 @@ public class JHumain extends Joueur {
         super(nom, nbrCartesInit, partie, numJoueur);
     }
 
-
-
     @Override
     public int remplirTerrain()
     {
@@ -49,6 +47,11 @@ public class JHumain extends Joueur {
         Scanner nbr = new Scanner(System.in);
 
         return nbr.nextInt()-1;
+    }
+
+    @Override
+    public void pouvoirs() {
+
     }
 
     /**

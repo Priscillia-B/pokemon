@@ -164,6 +164,11 @@ public class Pokemon {
         }
     }
 
+    public boolean possedePouvoir()
+    {
+        return (m_pouvoir != null);
+    }
+
     public void modifierDefense(int modif)
     {
         m_defense += modif;
