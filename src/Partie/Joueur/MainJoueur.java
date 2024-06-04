@@ -24,6 +24,10 @@ public class MainJoueur {
         return poke;
     }
 
+    public ArrayList<Pokemon> getListeEnMain()
+    {
+        return m_main;
+    }
     boolean estPleine()
     {
         return m_main.size() >= 5;

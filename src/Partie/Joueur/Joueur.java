@@ -2,7 +2,7 @@ package Partie.Joueur;
 
 import Partie.Partie;
 import PokemonData.Pokemon;
-
+import java.util.ArrayList;
 import java.util.Random;
 
 import Affichage.AffichageTerrain;
@@ -146,6 +146,11 @@ public abstract class Joueur {
     public void afficherTerrain()
     {
         AffichageTerrain.afficheTerrain(m_pokeEnJeu);
+    }
+
+    public ArrayList<Pokemon> getListeEnMainPoke()
+    {
+        return m_enMain.getListeEnMain();
     }
 
     @Override
