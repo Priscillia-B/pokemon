@@ -149,6 +149,15 @@ public class Pokemon {
         return "";
     }
 
+    public String getDescriptionPouvoir()
+    {
+        if(m_pouvoir != null)
+        {
+            return(m_pouvoir.getDescription());
+        }
+        return "";
+    }
+
     public int avantage(Pokemon cible)
     {
         if(m_element.getAvantage().equals(cible.m_element))
@@ -192,14 +201,16 @@ public class Pokemon {
     }
 
     public String VerifEffetPouvoir()
-    {
-        if(m_defense != 0) return "Effet défense : " + m_defense;
+    {   
+        String effet ="";
 
-        else if (m_modifAtt != 0) return "Effet attaque : " + m_modifAtt;
+        if(m_defense != 0) effet += "Effet défense : " + m_defense;
+
+        else if (m_modifAtt != 0) effet += "\nEffet attaque : " + m_modifAtt;
      
-        else if (m_soinPassif != 0) return "Effet soin : " + m_soinPassif;
+        else if (m_soinPassif != 0) effet += "\nEffet soin : " + m_soinPassif;
 
-        else return "";
+        return effet;
     }
 
     /**
