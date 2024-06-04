@@ -31,7 +31,7 @@ public class Terrain {
         return poke;
     }
 
-    public Pokemon getPoke(int num)
+    public Pokemon getPoke(int num) throws IndexOutOfBoundsException
     {
         return m_poke.get(num);
     }

@@ -98,7 +98,7 @@ public abstract class Joueur {
      * @param num
      * @return Pokémon sélectionné
      */
-    public Pokemon getPokeSurTerrain(int num)
+    public Pokemon getPokeSurTerrain(int num) throws IndexOutOfBoundsException
     {
         return m_pokeEnJeu.getPoke(num);
     }

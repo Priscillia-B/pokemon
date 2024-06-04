@@ -4,6 +4,7 @@ import Partie.Partie;
 import PokemonData.Pokemon;
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -51,19 +52,8 @@ public class JHumain extends Joueur {
 
     @Override
     public void pouvoirs() {
-        boolean jPossedePouvoir = false;
-        for(int i = 0; i < getNbrPokeTerrain(); i++)
+        if(!existePouvoirMain() && !existePouvoirTerrain())
         {
-            if(getPokeSurTerrain(i).possedePouvoir())
-            {
-                jPossedePouvoir = true;
-            }
-        }
-        //vérification dans la main
-
-        if(!jPossedePouvoir)
-        {
-            System.out.println("Aucun pouvoir à disposition.");
             return;
         }
 
@@ -80,7 +70,25 @@ public class JHumain extends Joueur {
         }
 
         int choix = -1;
-        while()
+        while(existePouvoirTerrain())
+        {
+            try
+            {
+                System.out.println("Sélectionnez le numéro du Pokémon sur votre terrain dont vous souhaitez utiliser le pouvoir, 0 si aucun");
+                choix = sc.nextInt();
+                if(choix == 0)
+                {
+                    break;
+                }
+                getPokeSurTerrain(choix).utiliserPouvoir();
+            }
+            catch (IndexOutOfBoundsException e) {
+                System.out.println("Le numéro indiqué n'est pas valide");
+            }
+            catch (InputMismatchException e) {
+                System.out.println("!! Veuillez entrer un nombre !!");
+            }
+        }
     }
 
     /**
