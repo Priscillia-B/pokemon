@@ -36,14 +36,14 @@ public class Pokemon {
      * @param attaque : Puissance d'attaque du Pokémon strictement positif
      * @param element : Élément du Pokémon
      */
-    public Pokemon(String nom, int vie, int attaque, Element element)
+    public Pokemon(String nom, int vie, int attaque, Element element, Pouvoir pouvoir)
     {
         m_nom = nom;
         m_pvMax = vie;
         m_pv = m_pvMax;
         m_att = attaque;
         m_element = element;
-        m_pouvoir = null;
+        m_pouvoir = pouvoir;
     }
 
     /**

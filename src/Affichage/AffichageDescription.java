@@ -1,9 +1,8 @@
 package Affichage;
 
 import PokemonData.Pokemon;
-import PokemonData.Pouvoirs.Pouvoir;
 import Partie.Joueur.Joueur;
-import Partie.Joueur.MainJoueur;
+
 import java.util.ArrayList;
 
 public class AffichageDescription 
