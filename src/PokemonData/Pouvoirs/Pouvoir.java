@@ -48,11 +48,7 @@ public abstract class Pouvoir {
     }
 
     public abstract void utiliserPouvoir();
-
-    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi)
-    {
-        
-    }
+    public abstract void utiliserPouvoir(Pokemon alie, Pokemon ennemi);
     
     public String toString()
     {

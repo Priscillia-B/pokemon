@@ -16,6 +16,7 @@ public class SoinTotal extends Pouvoir{
         receveur.soinTotal();
     }
 
+    @Override
     public void utiliserPouvoir(Pokemon alie, Pokemon ennemi)
     {
         alie.soinTotal();

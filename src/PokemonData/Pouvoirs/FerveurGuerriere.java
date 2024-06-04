@@ -16,4 +16,9 @@ public class FerveurGuerriere extends Pouvoir{
         Pokemon receveur = getPokeJoueur();
         receveur.modifierAttaque(10);
     }
+
+    @Override
+    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi) {
+        alie.modifierAttaque(10);
+    }
 }

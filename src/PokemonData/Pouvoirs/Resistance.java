@@ -18,4 +18,9 @@ public class Resistance extends Pouvoir {
         Pokemon receveur = getPokeJoueur();
         receveur.modifierDefense(10);
     }
+
+    @Override
+    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi) {
+        alie.modifierDefense(10);
+    }
 }

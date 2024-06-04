@@ -16,4 +16,9 @@ public class Peur extends Pouvoir{
         Pokemon receveur = getPokeEnnemi();
         receveur.modifierAttaque(-10);
     }
+
+    @Override
+    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi) {
+        ennemi.modifierAttaque(-10);
+    }
 }
