@@ -15,7 +15,7 @@ public abstract class Joueur {
     private Terrain m_pokeEnJeu;
 
     public abstract int remplirTerrain();
-    public abstract void pouvoirs();
+    public abstract void pouvoirs(Joueur ennemi);
     public abstract void attaquer(Joueur ennemi);
 
     /**

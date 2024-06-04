@@ -23,8 +23,23 @@ public class JRobot extends Joueur {
     }
 
     @Override
-    public void pouvoirs() {
+    public void pouvoirs(Joueur ennemi) {
+        if(!existePouvoirMain() && !existePouvoirTerrain())
+        {
+            return;
+        }
 
+        for(int i = 0; i < getNbrPokeTerrain(); i++)
+        {
+            Random rnd = new Random();
+            if(getPokeSurTerrain(i).possedePouvoir() && rnd.nextBoolean())
+            {
+                Pokemon alie = getPokeSurTerrain(rnd.nextInt(getNbrPokeTerrain()));
+                Pokemon cible = ennemi.getPokeSurTerrain(rnd.nextInt(ennemi.getNbrPokeTerrain()));
+
+                getPokeSurTerrain(i).utiliserPouvoir(alie, cible);
+            }
+        }
     }
 
     @Override

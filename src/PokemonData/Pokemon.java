@@ -115,6 +115,15 @@ public class Pokemon {
         }
     }
 
+    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi)
+    {
+        if(m_pouvoir != null)
+        {
+            m_pouvoir.utiliserPouvoir(alie, ennemi);
+            m_pouvoir = null;
+        }
+    }
+
     public boolean estKO()
     {
         return m_pv <= 0;

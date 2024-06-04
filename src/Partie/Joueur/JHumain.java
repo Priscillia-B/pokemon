@@ -50,7 +50,7 @@ public class JHumain extends Joueur {
     }
 
     @Override
-    public void pouvoirs() {
+    public void pouvoirs(Joueur ennemi) {
         if(!existePouvoirMain() && !existePouvoirTerrain())
         {
             return;

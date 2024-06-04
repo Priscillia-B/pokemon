@@ -77,6 +77,7 @@
                 m_joueur1.pioche();
                 m_joueur1.remplirTerrain();
                 afficherPartie();
+                m_joueur1.pouvoirs(m_joueur2);
                 m_joueur1.attaquer(m_joueur2);
 
                 if(m_joueur2.aPerdu())
@@ -89,6 +90,7 @@
                 m_joueur2.pioche();
                 m_joueur2.remplirTerrain();
                 afficherPartie();
+                m_joueur2.pouvoirs(m_joueur1);
                 m_joueur2.attaquer(m_joueur1);
 
                 if(m_joueur1.aPerdu())
