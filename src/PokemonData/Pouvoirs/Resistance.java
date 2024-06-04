@@ -1,9 +1,5 @@
 package PokemonData.Pouvoirs;
-
-import Partie.RecupPartie;
 import PokemonData.Pokemon;
-
-import java.util.Scanner;
 
 public class Resistance extends Pouvoir {
 

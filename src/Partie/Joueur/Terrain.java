@@ -3,7 +3,7 @@ package Partie.Joueur;
 import PokemonData.Pokemon;
 
 import java.util.ArrayList;
-import java.util.Scanner;
+
 
 public class Terrain {
 

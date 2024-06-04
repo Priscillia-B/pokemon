@@ -1,0 +1,318 @@
+@startuml
+skinparam groupInheritance 2
+
+package PokemonData
+{
+    class Pokemon
+    {
+        - m_nom : String
+        - m_pvMax : Integer
+        - m_pv: Integer
+        - m_att : Integer
+        - m_defense : Integer
+        - m_modifAtt : Integer
+        - m_soinPassif : Integer
+        - {static} PROBAPOUVOIR : Integer
+        
+        + <<Create>> Pokemon(nom : String, vie : Integer, attaque : Integer, element : Element)
+        + <<Create>> Pokemon(nom : String, partie : Partie, numJoueur : Integer)
+        + genererPouvoir(partie : Partie, numJoueur : Integer)
+        + attaquer(cible : Pokemon)
+        - recevoirAttaque(puissance : Integer, element : String)
+        + estKO() : Boolean
+        + avantage(cible : Pokemon) : Integer
+        + getNom() : String
+        + getElement() : String
+        + getPV() : Integer
+        + getAttaque() : Integer
+        + avantage(cible : Pokemon) : Integer
+        + modifierDefense(modif : Integer)
+        + modifierAttaque(modif : Integer) 
+        + modifierSoin(modif : Integer)
+        + toString() : String
+    }
+    
+    package Elements
+    {
+        abstract class Element
+        {
+            + {abstract} getAvantage() : Element
+            + {abstract} getDesavantage() : Element
+            + {abstract} toString() : String
+            + equals(autre : Element) : Boolean
+        }
+        
+        class Terre
+        {
+            + getAvantage() : Element
+            + getDesavantage() : Element
+            + toString() : String
+        }
+    
+        class Eau
+        {
+            + getAvantage() : Element
+            + getDesavantage() : Element
+            + toString() : String
+        }
+        
+        class Feu
+        {
+            + getAvantage() : Element
+            + getDesavantage() : Element
+            + toString() : String
+        }
+        
+        class Air
+        {
+            + getAvantage() : Element
+            + getDesavantage() : Element
+            + toString() : String
+        }
+    }
+
+    package Pouvoirs
+    {
+        abstract class Pouvoir
+        {
+            - m_numJoueur : Integer
+            + <<Create>> Pouvoir(nom : String, description : String)
+            + <<Create>> Pouvoir(partie : Partie, numJoueur : Integer, nom : String, description : String)
+            + initPouvoir(partie : Partie, numJoueur : Integer)
+            + getPokeJoueur(numPoke : Integer) : Pokemon
+            + getPokeEnnemi(numPoke : Integer) : Pokemon
+            + {abstract} utilisePouvoir()
+            + {abstract} utiliserPouvoir(alie : Pokemon, ennemi : Pokemon)
+            + getDescription() : String
+            + getNom() : String
+            + toString() : Integer
+        }
+
+        class Resistance
+        {
+            + <<Create>> Resistance()
+            + utilisePouvoir()
+            + utiliserPouvoir(alie : Pokemon, ennemi : Pokemon) 
+        }
+
+        class Peur
+        {
+            + <<Create>> Peur()
+            + utilisePouvoir() 
+            + utiliserPouvoir(alie : Pokemon, ennemi : Pokemon)
+        }
+
+        class FerveurGuerriere
+        {
+            + <<Create>> FerveurGuerriere()
+            + utilisePouvoir() 
+            + utiliserPouvoir(alie : Pokemon, ennemi : Pokemon)
+        }
+
+        class SoinTotal
+        {
+            + <<Create>> Resistance()
+            + utilisePouvoir()
+            + utiliserPouvoir(alie : Pokemon, ennemi : Pokemon)
+        }
+    }
+}
+
+package Partie
+{
+    class partie
+    {
+        + <<Create>> Partie()
+        + <<Create>> Partie(nomJoueur : String)
+        + <<Create>> Partie(nomJ1 : String, nomJ2 : String)
+        - initHumainContreRobot(numJoueur : String)
+        - initJoueurs(nomPremierJoueur : String, nomDeuxiemeJoueur : String)
+        + lancerPartie()
+        + getUtilisateur(numJoueur : Integer)
+        + getEnnemi(numJoueur : Integer)
+        - annonceGagnant(gagnant : Joueur)
+        - afficherPartie() 
+    }
+
+    class RecupPartie
+    {   
+        <<Create>> RecupPartie (partie : Partie)
+        + {static} recupPokeAllie(numJoueur : Integer) : Pokemon
+        + {static} recupPokeEnnemi(numJoueur : Integer) : Pokemon
+    }
+
+    package Joueurs
+    {
+        abstract class Joueur
+        {
+            - m_nom : String
+
+            + <<Create>> Joueur(nom : String, nbrCartesInit : Integer, partie : Partie, numJoueur : Integer)
+            + {abstract} remplirTerrain() : Integer
+            + {abstract} attaquer(ennemi : Joueur)
+            + {abstract} pouvoirs()
+            + getPokeSurTerrain() : Pokemon
+            ~ pokeKO(num : Integer)
+            + getNom() : String
+            + pioche() : Integer
+            + afficherMain()
+            + getTerrain() : Terrain
+            + getNbrPokeTerrain() : Integer
+            # determinerCible(attaquant : Pokemon)
+            + mainEstVide() : Boolean
+            + getNbrDeck() : Integer
+            + getNbrDefausse() : Integer;
+            + existePouvoirTerrain() : Boolean
+            + existePouvoirMain() : Boolean
+            + aPerdu() : Boolean
+            + afficherTerrain() 
+            + getListeEnMainPoke() : Pokemon[*]
+            + toString() : String
+        }
+
+        class JHumain 
+        {
+            + <<Create>> JHumain(nom : String, nbrCartesInit : Integer, numJoueur : Integer)
+            + remplirTerrain() : Integer
+            - choixPokePoser() : Integer
+            + pouvoirs()
+            + attaquer(ennemi : Joueur)
+            + toString() : String
+        }
+
+        class JRobot 
+        {
+            + <<Create>> JRobot(nom : String, nbrCartesInit : Integer, partie : Partie, numJoueur : Integer)
+            + remplirTerrain() : Integer
+            + attaquer(ennemi : Joueur)
+            +toString() : String
+        }
+
+        class Deck
+        {
+            + <<Create>> Deck(nbrCartesInit : Integer, partie : Partie, numJoueur : Integer)
+            - remplirDeck(nbrCartesInit : Integer, partie : Partie, numJoueur : Integer) : Pokemon[*]
+            ~ pioche() : Pokemon
+            ~ estVide() : Boolean
+            + getNbrDeck() : Integer
+            + toString() : String
+        }
+
+        class MainJoueur
+        {
+            + <<Create>> MainJoueur()
+            ~ ajoutCarte(poke : Pokemon)
+            ~ poseCarte(num : Integer) : Pokemon
+            ~ estPleine() : Boolean
+            + getListeEnMain() : Pokemon[*]
+            ~ estVide() : Boolean
+            + existePouvoir() : Boolean
+            + toString() : String
+        }
+
+        class Terrain
+        {
+            + <<Create>> Terrain()
+            + getNbrPoke() : Integer
+            ~ ajoutPoke(poke : Pokemon) 
+            ~ pokeKo(num : Integer) : Pokemon
+            + getListePoke() : Pokemon[*]
+            + getPoke(num : Integer) : Pokemon
+            + existePouvoir() : Boolean
+            + toString() : String
+        }
+
+        class Defausse
+        {
+            + <<Create>> Defausse()
+            ~ ajouterCarte(poke : Pokemon)
+            + getNbrDefausse() : Integer
+            + toString() : String
+        }
+    }
+  
+}
+
+package Affichage
+{
+    class AffichageDescription
+    {
+        + {static} afficherDescriptionsPouvoirs(joueur : Joueur)
+    }
+
+    class AffichageTerrain
+    {
+        + {static} afficherTerrain(terrain : Terrain)
+        + {static} afficherBorduresPasDePokemon(compteur : Integer)
+    }
+    
+}
+
+package Test
+{
+    class AttaqueTest
+    {
+        + test_Attaque_PuissanceSuperieure()
+        + test_Attaque_PuissanceInferieure()
+        + test_Attaque_EgalitePuissance()
+        + test_Attaque_PokemonKO()
+    }
+
+    class Pouvoirstest
+    {
+        + test_Pouvoir_Resistance()
+        + test_Pouvoir_Peur()
+        + test_Pouvoir_FerveurGuerriere()
+        + test_Pouvoir_SoinTotal()
+    }
+}
+
+
+
+Terre -u-|>  Element
+Eau -u-|>  Element
+Feu -u-|>  Element
+Air -u-|>  Element
+
+JHumain --|> Joueur
+JRobot --|> Joueur
+
+Resistance -u-|> Pouvoir
+Peur -u-|> Pouvoir
+FerveurGuerriere -u-|> Pouvoir
+SoinTotal -u-|> Pouvoir
+
+Pokemon "1" o------> "1\n - m_element" Element : a une affinité pour >
+Pokemon "1" o------> "0..1\n - m_pouvoir" Pouvoir : possède >
+Pokemon "*" o------> "* - {static} m_listePouvoirs\n" Pouvoir : initialise >
+
+Deck "1" o--> "1\n -m_deck" Pokemon : contient >
+Defausse "1" o--> "1\n -m_defausse" Pokemon : contient >
+
+Joueur "1" *----> "0..21  \n- m_deck\n" Deck : possède >
+Joueur "1" *----> "0..5 \n - m_enMain" MainJoueur : possède >
+Joueur "1" *----> "\t0..21 \n - m_defausse\n" Defausse : possède >
+Joueur "1" *----> "\t0..21 \n - m_pokeEnJeu\n" Terrain : possède >
+
+MainJoueur "1" o----> "0..5\n -m_main" Pokemon : contient >
+
+Terrain "1" o----> "0..3 \n -m_poke\n" Pokemon : accueil > 
+
+partie "1" *---> "1 \n -m_joueur1" Joueur : est composée de >
+partie "1" *---> "1 \n -m_joueur2" Joueur : est composée de >
+
+RecupPartie "1" *---> "1 \n - m_partie {static}" partie : cherche ses informations dans >
+
+Pouvoir ..> RecupPartie :<<uses>>
+
+Pouvoirstest "1" *--l-> "1\n -cible" Pokemon : fait appel à >
+Pouvoirstest "1" *---> "1\n -attaquant" Pokemon : fait appel à >
+
+AttaqueTest "1" *--l-> "1\n -cible" Pokemon : fait appel à >
+AttaqueTest "1" *---> "1\n -attaquant" Pokemon : fait appel à >
+AttaqueTest "1" *---> "1\n -attaquant" Pouvoirs : fait appel à >
+
+
+@enduml
+
+'' reste à relier affichage et vérifier les étoiles et regler l'affichage

@@ -1,8 +1,6 @@
 package PokemonData.Pouvoirs;
-
 import PokemonData.Pokemon;
 
-import java.util.Scanner;
 
 public class SoinTotal extends Pouvoir{
     public SoinTotal()

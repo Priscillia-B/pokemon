@@ -219,6 +219,10 @@ public class Pokemon {
      */
     @Override
     public String toString() {
-        return m_nom + " : type " + m_element.toString() + ", " + m_pv + "PV, " + m_att + " de puissance";
+
+        if(possedePouvoir()) return m_nom + " : type " + m_element.toString() + ", " + m_pv + "PV, " + m_att + " de puissance, pouvoir : " + m_pouvoir.getNom();
+        else return m_nom + " : type " + m_element.toString() + ", " + m_pv + "PV, " + m_att + " de puissance";
     }
+        
+        
 }

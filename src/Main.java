@@ -1,11 +1,5 @@
-import PokemonData.Pokemon;
-import PokemonData.Elements.*;
 import Partie.*;
-import Partie.Joueur.*;
-import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Main
 {

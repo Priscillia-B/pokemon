@@ -2,7 +2,6 @@ package PokemonData.Pouvoirs;
 
 import PokemonData.Pokemon;
 
-import java.util.Scanner;
 
 public class Peur extends Pouvoir{
     public Peur()

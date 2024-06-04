@@ -1,6 +1,5 @@
 package PokemonData.Pouvoirs;
 
-import Partie.Joueur.Joueur;
 import Partie.Partie;
 import Partie.RecupPartie;
 import PokemonData.Pokemon;
