@@ -15,4 +15,9 @@ public class SoinTotal extends Pouvoir{
         Pokemon receveur = getPokeJoueur();
         receveur.soinTotal();
     }
+
+    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi)
+    {
+        alie.soinTotal();
+    }
 }

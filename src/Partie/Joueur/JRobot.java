@@ -23,6 +23,11 @@ public class JRobot extends Joueur {
     }
 
     @Override
+    public void pouvoirs() {
+
+    }
+
+    @Override
     public void attaquer(Joueur ennemi) {
         for(int i = 0; i < getNbrPokeTerrain(); i++)
         {
