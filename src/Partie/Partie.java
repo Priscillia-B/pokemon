@@ -77,6 +77,7 @@
                 System.out.println("\t\t\t\t\t\t\tC'est au tour de " + m_joueur1.getNom() + "\n");
                 m_joueur1.pioche();
                 m_joueur1.remplirTerrain();
+                m_joueur1.appliquerSoinTerrain();
                 afficherPartie();
                 m_joueur1.pouvoirs(m_joueur2);
                 m_joueur1.attaquer(m_joueur2);
@@ -90,6 +91,7 @@
                 System.out.println("\t\t\t\t\t\t\tC'est au tour de " + m_joueur2.getNom() + "\n");
                 m_joueur2.pioche();
                 m_joueur2.remplirTerrain();
+                m_joueur2.appliquerSoinTerrain();
                 afficherPartie();
                 m_joueur2.pouvoirs(m_joueur1);
                 m_joueur2.attaquer(m_joueur1);

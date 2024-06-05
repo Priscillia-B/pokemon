@@ -18,7 +18,10 @@ package PokemonData
         + <<Create>> Pokemon(nom : String, partie : Partie, numJoueur : Integer)
         + genererPouvoir(partie : Partie, numJoueur : Integer)
         + attaquer(cible : Pokemon)
-        - recevoirAttaque(puissance : Integer, element : String)
+        + recevoirAttaque(puissance : Integer, element : String)
+        + utiliserPouvoir()
+        + utiliserPouvoir(alie : Pokemon, ennemi : Pokemon)
+        + volPouvoir(cible : Pokemon)
         + estKO() : Boolean
         + avantage(cible : Pokemon) : Integer
         + getNom() : String
@@ -81,8 +84,8 @@ package PokemonData
             + initPouvoir(partie : Partie, numJoueur : Integer)
             + getPokeJoueur(numPoke : Integer) : Pokemon
             + getPokeEnnemi(numPoke : Integer) : Pokemon
-            + {abstract} utilisePouvoir()
-            + {abstract} utiliserPouvoir(alie : Pokemon, ennemi : Pokemon)
+            + {abstract} utilisePouvoir(utilisateur : Pokemon)
+            + {abstract} utiliserPouvoir(utilisateur : Pokemon, alie : Pokemon, ennemi : Pokemon)
             + getDescription() : String
             + getNom() : String
             + toString() : Integer
@@ -91,29 +94,57 @@ package PokemonData
         class Resistance
         {
             + <<Create>> Resistance()
-            + utilisePouvoir()
-            + utiliserPouvoir(alie : Pokemon, ennemi : Pokemon) 
+            + utilisePouvoir(utilisateur : Pokemon)
+            + utiliserPouvoir(utilisateur : Pokemon, alie : Pokemon, ennemi : Pokemon)
         }
 
         class Peur
         {
             + <<Create>> Peur()
-            + utilisePouvoir() 
-            + utiliserPouvoir(alie : Pokemon, ennemi : Pokemon)
+            + utilisePouvoir(utilisateur : Pokemon)
+            + utiliserPouvoir(utilisateur : Pokemon, alie : Pokemon, ennemi : Pokemon)
         }
 
         class FerveurGuerriere
         {
             + <<Create>> FerveurGuerriere()
-            + utilisePouvoir() 
-            + utiliserPouvoir(alie : Pokemon, ennemi : Pokemon)
+            + utilisePouvoir(utilisateur : Pokemon)
+            + utiliserPouvoir(utilisateur : Pokemon, alie : Pokemon, ennemi : Pokemon)
         }
 
         class SoinTotal
         {
             + <<Create>> Resistance()
-            + utilisePouvoir()
-            + utiliserPouvoir(alie : Pokemon, ennemi : Pokemon)
+            + utilisePouvoir(utilisateur : Pokemon)
+            + utiliserPouvoir(utilisateur : Pokemon, alie : Pokemon, ennemi : Pokemon)
+        }
+
+        class Kamikaze
+        {
+            + <<Create>> Resistance()
+            + utilisePouvoir(utilisateur : Pokemon)
+            + utiliserPouvoir(utilisateur : Pokemon, alie : Pokemon, ennemi : Pokemon)
+        }
+
+        class Empoisonnement
+        {
+            + <<Create>> Resistance()
+            + utilisePouvoir(utilisateur : Pokemon)
+            + utiliserPouvoir(utilisateur : Pokemon, alie : Pokemon, ennemi : Pokemon)
+        }
+
+        class SoinPermanent
+        {
+            + <<Create>> Resistance()
+            + utilisePouvoir(utilisateur : Pokemon)
+            + utiliserPouvoir(utilisateur : Pokemon, alie : Pokemon, ennemi : Pokemon)
+        }
+
+        class Usurpation
+        {
+            + <<Create>> Resistance()
+            + utilisePouvoir(utilisateur : Pokemon)
+            + utiliserPouvoir(utilisateur : Pokemon, alie : Pokemon, ennemi : Pokemon)
         }
     }
 }
@@ -155,6 +186,7 @@ package Partie
             ~ pokeKO(num : Integer)
             + getNom() : String
             + pioche() : Integer
+            + appliquerSoinTerrain()
             + afficherMain()
             + getTerrain() : Terrain
             + getNbrPokeTerrain() : Integer
@@ -219,6 +251,7 @@ package Partie
             + getListePoke() : Pokemon[*]
             + getPoke(num : Integer) : Pokemon
             + existePouvoir() : Boolean
+            + appliquerSoin()
             + toString() : String
         }
 
@@ -281,6 +314,10 @@ Resistance -u-|> Pouvoir
 Peur -u-|> Pouvoir
 FerveurGuerriere -u-|> Pouvoir
 SoinTotal -u-|> Pouvoir
+Kamikaze -u-|> Pouvoir
+Empoisonnement -u-|> Pouvoir
+SoinPermanent -u-|> Pouvoir
+Usurpation -u-|> Pouvoir
 
 Pokemon "1" o------> "1\n - m_element" Element : a une affinité pour >
 Pokemon "1" o------> "0..1\n - m_pouvoir" Pouvoir : possède >

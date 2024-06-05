@@ -50,6 +50,11 @@ public abstract class Joueur {
         return carte_piochees;
     }
 
+    public void appliquerSoinTerrain()
+    {
+        m_pokeEnJeu.appliquerSoin();
+    }
+
     public void placerPoke(int numcarte)
     {
         m_pokeEnJeu.ajoutPoke(m_enMain.poseCarte(numcarte));

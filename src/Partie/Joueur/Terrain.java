@@ -62,4 +62,12 @@ public class Terrain {
         }
         return false;
     }
+
+    public void appliquerSoin()
+    {
+        for(Pokemon poke : m_poke)
+        {
+            poke.appliquerSoinPassif();
+        }
+    }
 }
