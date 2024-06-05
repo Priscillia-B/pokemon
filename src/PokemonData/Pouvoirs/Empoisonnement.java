@@ -9,14 +9,14 @@ public class Empoisonnement extends Pouvoir {
     }
 
     @Override
-    public void utiliserPouvoir() {
+    public void utiliserPouvoir(Pokemon utilisateur) {
         Pokemon cible = getPokeEnnemi();
         System.out.println(cible.getNom() + " est empoisonné !");
         cible.modifierSoin(-10);
     }
 
     @Override
-    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi) {
+    public void utiliserPouvoir(Pokemon utilisateur, Pokemon alie, Pokemon ennemi) {
         System.out.println(ennemi.getNom() + " est empoisonné !");
         ennemi.modifierSoin(-10);
     }

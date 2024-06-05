@@ -46,8 +46,8 @@ public abstract class Pouvoir {
         return RecupPartie.recupPokeEnnemi(m_numJoueur);
     }
 
-    public abstract void utiliserPouvoir();
-    public abstract void utiliserPouvoir(Pokemon alie, Pokemon ennemi);
+    public abstract void utiliserPouvoir(Pokemon utilisateur);
+    public abstract void utiliserPouvoir(Pokemon utilisateur, Pokemon alie, Pokemon ennemi);
     
     public String toString()
     {
@@ -62,5 +62,10 @@ public abstract class Pouvoir {
     public String getNom()
     {
         return m_nom;
+    }
+
+    public void changementDeCamp()
+    {
+        m_numJoueur = (m_numJoueur % 2) + 1;
     }
 }

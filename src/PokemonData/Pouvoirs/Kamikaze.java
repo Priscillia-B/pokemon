@@ -9,19 +9,18 @@ public class Kamikaze extends Pouvoir{
     }
 
     @Override
-    public void utiliserPouvoir() {
-        Pokemon alie = getPokeJoueur();
+    public void utiliserPouvoir(Pokemon utilisateur) {
         Pokemon ennemi = getPokeEnnemi();
 
-        System.out.println(alie.getNom() + " se rappelle de son heure dans l'armée Nippon, et plonge sur " + ennemi.getNom());
-        alie.recevoirAttaque(999);
+        System.out.println(utilisateur.getNom() + " se rappelle de son heure dans l'armée Nippon, et plonge sur " + ennemi.getNom());
+        utilisateur.recevoirAttaque(999);
         ennemi.recevoirAttaque(999);
     }
 
     @Override
-    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi) {
-        System.out.println(alie.getNom() + " se rappelle de son heure dans l'armée Nippon, et plonge sur " + ennemi.getNom());
-        alie.recevoirAttaque(999);
+    public void utiliserPouvoir(Pokemon utilisateur, Pokemon alie, Pokemon ennemi) {
+        System.out.println(utilisateur.getNom() + " se rappelle de son heure dans l'armée Nippon, et plonge sur " + ennemi.getNom());
+        utilisateur.recevoirAttaque(999);
         ennemi.recevoirAttaque(999);
     }
 }

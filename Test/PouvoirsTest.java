@@ -14,7 +14,7 @@ public class PouvoirsTest
         Pokemon attaquant = new Pokemon("Pikachu", 100, 30, new Feu(), Resistance);
         Pokemon cible = new Pokemon("Bulbasaur", 100, 20, new Air(), null);
 
-        Resistance.utiliserPouvoir(cible, null);
+        Resistance.utiliserPouvoir(, cible, null);
         attaquant.attaquer(cible);
         
         
@@ -30,7 +30,7 @@ public class PouvoirsTest
         Pokemon cible = new Pokemon("Pikachu", 150, 30, new Feu(), null);
         Pokemon attaquant = new Pokemon("Bulbasaur", 100, 30, new Feu(), Peur);
 
-        Peur.utiliserPouvoir(null, attaquant);
+        Peur.utiliserPouvoir(, null, attaquant);
         attaquant.attaquer(cible);
         
         assertEquals(130, cible.getPV()); 
@@ -44,7 +44,7 @@ public class PouvoirsTest
         Pokemon cible = new Pokemon("Pikachu", 150, 30, new Feu(), null);
         Pokemon attaquant = new Pokemon("Bulbasaur", 100, 30, new Feu(), FerveurGuerriere);
 
-        FerveurGuerriere.utiliserPouvoir(attaquant, null);
+        FerveurGuerriere.utiliserPouvoir(, attaquant, null);
         attaquant.attaquer(cible);
         
         assertEquals(110, cible.getPV()); 
@@ -58,7 +58,7 @@ public class PouvoirsTest
 
         int pv = cible.getPV();
         attaquant.attaquer(cible);
-        soinTotal.utiliserPouvoir(cible, null);
+        soinTotal.utiliserPouvoir(, cible, null);
         
         assertEquals(pv, cible.getPV()); 
     }

@@ -9,7 +9,7 @@ public class Resistance extends Pouvoir {
     }
 
     @Override
-    public void utiliserPouvoir()
+    public void utiliserPouvoir(Pokemon utilisateur)
     {
         Pokemon receveur = getPokeJoueur();
         System.out.println(receveur.getNom() + " enfile son armure !");
@@ -17,7 +17,7 @@ public class Resistance extends Pouvoir {
     }
 
     @Override
-    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi) {
+    public void utiliserPouvoir(Pokemon utilisateur, Pokemon alie, Pokemon ennemi) {
         System.out.println(alie.getNom() + " enfile son armure !");
         alie.modifierDefense(10);
     }

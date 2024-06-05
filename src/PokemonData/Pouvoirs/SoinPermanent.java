@@ -9,14 +9,14 @@ public class SoinPermanent extends Pouvoir {
     }
 
     @Override
-    public void utiliserPouvoir() {
+    public void utiliserPouvoir(Pokemon utilisateur) {
         Pokemon receveur = getPokeJoueur();
         System.out.println(receveur.getNom() + " est anti-empoisonné !");
         receveur.modifierSoin(10);
     }
 
     @Override
-    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi) {
+    public void utiliserPouvoir(Pokemon utilisateur, Pokemon alie, Pokemon ennemi) {
         System.out.println(alie.getNom() + " est anti-empoisonné !");
         alie.modifierSoin(10);
     }

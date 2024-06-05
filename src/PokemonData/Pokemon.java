@@ -27,7 +27,7 @@ public class Pokemon {
     private Pouvoir m_pouvoir;
 
     private static ArrayList<Pouvoir> m_listePouvoirs = new ArrayList<Pouvoir>(Arrays.asList(new Resistance(), new FerveurGuerriere(), new Peur(),
-            new SoinTotal(), new Kamikaze(), new Empoisonnement(), new SoinPermanent()));
+            new SoinTotal(), new Kamikaze(), new Empoisonnement(), new SoinPermanent(), new Usurpation()));
     private final static int PROBAPOUVOIR = 99;
 
     /**
@@ -111,7 +111,7 @@ public class Pokemon {
     {
         if(m_pouvoir != null)
         {
-            m_pouvoir.utiliserPouvoir();
+            m_pouvoir.utiliserPouvoir(this);
             m_pouvoir = null;
         }
     }
@@ -120,8 +120,17 @@ public class Pokemon {
     {
         if(m_pouvoir != null)
         {
-            m_pouvoir.utiliserPouvoir(alie, ennemi);
+            m_pouvoir.utiliserPouvoir(this, alie, ennemi);
             m_pouvoir = null;
+        }
+    }
+
+    public void volPouvoir(Pokemon cible)
+    {
+        if(cible.possedePouvoir()) {
+            m_pouvoir = cible.m_pouvoir;
+            cible.m_pouvoir = null;
+            m_pouvoir.changementDeCamp();
         }
     }
 
