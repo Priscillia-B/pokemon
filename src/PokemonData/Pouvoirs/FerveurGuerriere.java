@@ -13,11 +13,13 @@ public class FerveurGuerriere extends Pouvoir{
     public void utiliserPouvoir()
     {
         Pokemon receveur = getPokeJoueur();
+        System.out.println(receveur.getNom() + " se sent pousser des muscles !");
         receveur.modifierAttaque(10);
     }
 
     @Override
     public void utiliserPouvoir(Pokemon alie, Pokemon ennemi) {
+        System.out.println(alie.getNom() + " se sent pousser des muscles !");
         alie.modifierAttaque(10);
     }
 }

@@ -2,6 +2,7 @@ package Partie;
 
 import PokemonData.Pokemon;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class RecupPartie {
@@ -17,7 +18,7 @@ public class RecupPartie {
         Scanner sc = new Scanner(System.in);
         try {
             System.out.println("Sélectionnez le numéro du Pokémon qui va recevoir le pouvoir.");
-            int num_cible = sc.nextInt();
+            int num_cible = sc.nextInt() - 1;
             return(m_partie.getPokeDuJoueur(numJoueur, num_cible));
         } catch (java.lang.IndexOutOfBoundsException e) {
             System.out.println("Le numéro indiqué n'est pas valide");
@@ -34,7 +35,7 @@ public class RecupPartie {
         while (cible == null) {
             try {
                 System.out.println("Sélectionnez le numéro du Pokémon qui va subir le pouvoir.");
-                int num_cible = sc.nextInt();
+                int num_cible = sc.nextInt() - 1;
                 cible = m_partie.getPokeEnnemi(numJoueur, num_cible);
             } catch (java.lang.IndexOutOfBoundsException e) {
                 System.out.println("Le numéro indiqué n'est pas valide");
@@ -44,5 +45,4 @@ public class RecupPartie {
         }
         return cible;
     }
-
 }

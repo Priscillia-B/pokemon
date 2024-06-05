@@ -153,6 +153,18 @@ public abstract class Joueur {
         return m_enMain.getListeEnMain();
     }
 
+    public void verifierKOTerrain()
+    {
+        for(int i = 0; i < getNbrPokeTerrain(); i++)
+        {
+            Pokemon poke = getPokeSurTerrain(i);
+            if(poke.estKO())
+            {
+                pokeKO(i);
+            }
+        }
+    }
+
     @Override
     public String toString()
     {

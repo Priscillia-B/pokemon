@@ -13,11 +13,13 @@ public class Peur extends Pouvoir{
     public void utiliserPouvoir()
     {
         Pokemon receveur = getPokeEnnemi();
+        System.out.println(receveur.getNom() + " est apeuré !");
         receveur.modifierAttaque(-10);
     }
 
     @Override
-    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi) {
+    public void utiliserPouvoir(Pokemon alie, Pokemon ennemi)    {
+        System.out.println(ennemi.getNom() + " est apeuré !");
         ennemi.modifierAttaque(-10);
     }
 }

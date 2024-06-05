@@ -38,6 +38,7 @@ public class JRobot extends Joueur {
                 Pokemon cible = ennemi.getPokeSurTerrain(rnd.nextInt(ennemi.getNbrPokeTerrain()));
 
                 getPokeSurTerrain(i).utiliserPouvoir(alie, cible);
+                verifierKOTerrain();
             }
         }
     }

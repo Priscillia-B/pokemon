@@ -1,5 +1,6 @@
 package Partie.Joueur;
 
+import Affichage.AffichageDescription;
 import Partie.Partie;
 import PokemonData.Pokemon;
 
@@ -65,10 +66,10 @@ public class JHumain extends Joueur {
         }
         if(reponse.equalsIgnoreCase("o") || reponse.equalsIgnoreCase("oui"))
         {
-            //affichage descriptions
+            AffichageDescription.afficherDescriptionsPouvoirs(this);
         }
 
-        int choix = -1;
+        int choix;
         while(existePouvoirTerrain())
         {
             try
@@ -79,7 +80,8 @@ public class JHumain extends Joueur {
                 {
                     break;
                 }
-                getPokeSurTerrain(choix).utiliserPouvoir();
+                getPokeSurTerrain(choix - 1).utiliserPouvoir();
+                verifierKOTerrain();
             }
             catch (IndexOutOfBoundsException e) {
                 System.out.println("Le numéro indiqué n'est pas valide");

@@ -3,6 +3,7 @@
     import Partie.Joueur.JHumain;
     import Partie.Joueur.JRobot;
     import Partie.Joueur.Joueur;
+    import Partie.Joueur.Terrain;
     import PokemonData.Pokemon;
 
     import java.util.Random;
@@ -128,7 +129,7 @@
             System.out.println("\n\n\t\t\t\t\t\t\t\tLe gagnant est : " + gagnant.getNom());
         }
 
-        public Pokemon getPokeDuJoueur(int numJoueur, int numPoke)
+        Pokemon getPokeDuJoueur(int numJoueur, int numPoke)
         {
             if(numJoueur == 1)
             {
@@ -140,7 +141,7 @@
                 return null;
         }
 
-        public Pokemon getPokeEnnemi(int numJoueur, int numPoke)
+        Pokemon getPokeEnnemi(int numJoueur, int numPoke)
         {
             if(numJoueur == 1)
             {

@@ -26,8 +26,9 @@ public class Pokemon {
     private final Element m_element;
     private Pouvoir m_pouvoir;
 
-    private static ArrayList<Pouvoir> m_listePouvoirs = new ArrayList<Pouvoir>(Arrays.asList(new Resistance(), new FerveurGuerriere(), new Peur(), new SoinTotal()));
-    private final static int PROBAPOUVOIR = 20;
+    private static ArrayList<Pouvoir> m_listePouvoirs = new ArrayList<Pouvoir>(Arrays.asList(new Resistance(), new FerveurGuerriere(), new Peur(),
+            new SoinTotal(), new Kamikaze()));
+    private final static int PROBAPOUVOIR = 99;
 
     /**
      * Créé un nouveau Pokémon avec toutes ses informations indiquées
@@ -101,7 +102,7 @@ public class Pokemon {
      * @param puissance : Puissance d'attaque de l'attaquant
      * @return true si le Pokémon a été mis KO
      */
-    private void recevoirAttaque(int puissance)
+    public void recevoirAttaque(int puissance)
     {
         m_pv -= (puissance - m_defense);
     }
