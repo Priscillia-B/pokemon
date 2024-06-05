@@ -27,7 +27,7 @@ public class Pokemon {
     private Pouvoir m_pouvoir;
 
     private static ArrayList<Pouvoir> m_listePouvoirs = new ArrayList<Pouvoir>(Arrays.asList(new Resistance(), new FerveurGuerriere(), new Peur(),
-            new SoinTotal(), new Kamikaze()));
+            new SoinTotal(), new Kamikaze(), new Empoisonnement(), new SoinPermanent()));
     private final static int PROBAPOUVOIR = 99;
 
     /**
@@ -180,6 +180,15 @@ public class Pokemon {
         }
         else {
             return 0;
+        }
+    }
+
+    public void appliquerSoinPassif()
+    {
+        m_pv += m_soinPassif;
+        if(m_pv > m_pvMax)
+        {
+            m_pv = m_pvMax;
         }
     }
 
