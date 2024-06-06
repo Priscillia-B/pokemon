@@ -28,7 +28,7 @@ public class Pokemon {
 
     private static ArrayList<Pouvoir> m_listePouvoirs = new ArrayList<Pouvoir>(Arrays.asList(new Resistance(), new FerveurGuerriere(), new Peur(),
             new SoinTotal(), new Kamikaze(), new Empoisonnement(), new SoinPermanent(), new Usurpation()));
-    private final static int PROBAPOUVOIR = 99;
+    private final static int PROBAPOUVOIR = 20;
 
     /**
      * Créé un nouveau Pokémon avec toutes ses informations indiquées
