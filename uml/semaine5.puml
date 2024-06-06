@@ -301,6 +301,10 @@ package Test
 }
 
 
+class Main 
+{
+    + {static} main(args:String[])
+}
 
 Terre -u-|>  Element
 Eau -u-|>  Element
@@ -318,6 +322,8 @@ Kamikaze -u-|> Pouvoir
 Empoisonnement -u-|> Pouvoir
 SoinPermanent -u-|> Pouvoir
 Usurpation -u-|> Pouvoir
+
+Main ..> partie : <<uses>>
 
 Pokemon "1" o------> "1\n - m_element" Element : a une affinité pour >
 Pokemon "1" o------> "0..1\n - m_pouvoir" Pouvoir : possède >
