@@ -345,11 +345,12 @@ Pouvoir ..> RecupPartie :<<uses>>
 Pouvoirstest "1" *--l-> "1\n -cible" Pokemon : fait appel à >
 Pouvoirstest "1" *---> "1\n -attaquant" Pokemon : fait appel à >
 
-AttaqueTest "1" *--l-> "1\n -cible" Pokemon : fait appel à >
-AttaqueTest "1" *---> "1\n -attaquant" Pokemon : fait appel à >
-AttaqueTest "1" *---> "1\n -attaquant" Pouvoirs : fait appel à >
+AttaqueTest "1" *--l-> "*\n -cible" Pokemon : fait appel à >
+AttaqueTest "1" *---> "*\n -attaquant" Pokemon : fait appel à >
+Pouvoirstest "1" *---> "*\n -attaquant" Pouvoirs : fait appel à >
 
-
+AffichageTerrain ..> Terrain : <<uses>>
+AffichageDescription ..> Joueur :  <<uses>>
 @enduml
 
 '' reste à relier affichage et vérifier les étoiles et regler l'affichage

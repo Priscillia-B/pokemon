@@ -228,27 +228,24 @@ public class Pokemon {
         return pvSoignes;
     }
 
-    public String VerifEffetPouvoir()
+    public String verifEffetDefense()
     {   
-        String effet ="";
-
-        if (m_defense != 0) {
-            effet += "Effet défense : " + m_defense;
-            effet += "\n"; // Ajoute un retour à la ligne si effet n'est pas vide
-        }
-    
-        if (m_modifAtt != 0) {
-            effet += "Effet attaque : " + m_modifAtt;
-            effet += "\n"; // Ajoute un retour à la ligne si effet n'est pas vide
-        }
-     
-        if (m_soinPassif != 0) {
-            effet += "Effet soin : " + m_soinPassif;
-            effet += "\n"; // Ajoute un retour à la ligne si effet n'est pas vide
-        }
-    
-        return effet;
+        if (m_defense != 0) return "Effet défense : " + m_defense;
+        else return "";
     }
+
+    public String verifEffetAttaque()
+    {
+        if (m_modifAtt != 0) return "Effet attaque : " + m_modifAtt;
+        else return "";
+    }
+    
+    public String verifEffetPassif()
+    {
+        if (m_soinPassif != 0) return "Effet soin : " + m_soinPassif;
+        else return "";
+    }
+      
 
     /**
      * Créé un String contenant les informations d'un Pokémon
@@ -263,3 +260,4 @@ public class Pokemon {
         
         
 }
+
