@@ -163,34 +163,61 @@ public class AffichageTerrain {
         afficheBordureSiPasDePokemon(compteurPoke);
 
         compteurPoke = 0;
+        int t = 0;
         System.out.println("");
-        for (Pokemon poke : m_poke) 
+        for (int i = 0 ; i < 3 ; i ++) 
         {   
           
-            String vieAff = poke.VerifEffetPouvoir();
-            int espaceAvant = (34 - vieAff.length()) / 2;
-            int espaceApres = 34 - vieAff.length() - espaceAvant;
-                
-            System.out.print("▌"); 
-            for (int i = 0; i < espaceAvant; i++) 
+            for (Pokemon poke : m_poke)
             {
-                System.out.print(" ");
-            }
+                String vieAff = poke.VerifEffetPouvoir();
+                if (!vieAff.isEmpty()) 
+                {   
+                    String[] lignes = vieAff.split("\n");
+                    
+                    if (i < lignes.length)
+                    {
+                        int espaceAvant = (34 - lignes[i].length()) / 2;
+                        int espaceApres = 34 - lignes[i].length() - espaceAvant;
+    
+                        System.out.print("▌"); 
+                        for (int j = 0; j < espaceAvant; j++) {
+                            System.out.print(" ");
+                        }
 
-            System.out.print(vieAff);
-            for (int i = 0; i < espaceApres; i++) 
+                        System.out.print(lignes[i]);
+                        for (int k = 0; k < espaceApres; k++) {
+                            System.out.print(" ");
+                        }
+                        System.out.print(" ▌"); 
+                        System.out.print("\t\t"); 
+    
+                        compteurPoke ++;
+                        t++;
+                    }
+                }
+                   
+            }
+            
+            if(t > i)
             {
-                System.out.print(" ");
-            }
-            System.out.print(" ▌"); 
-            System.out.print("\t\t"); 
+                System.out.println("");
 
-            compteurPoke ++;
+            }
         }
-
+          
         afficheBordureSiPasDePokemon(compteurPoke);
 
-        
+        for(int j = 0 ; j < 3 ; j++ )
+        {
+            System.out.print("▌");
+            for(int i = 0 ; i < 34 ; i++)
+            {
+                System.out.print(" ");
+            }
+            System.out.print(" ▌");
+            System.out.print("\t\t");
+        }
 
        System.out.println("");
         for (int i = 0; i < 3; i++)

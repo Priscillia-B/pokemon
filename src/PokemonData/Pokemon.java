@@ -232,12 +232,21 @@ public class Pokemon {
     {   
         String effet ="";
 
-        if(m_defense != 0) effet += "Effet défense : " + m_defense;
-
-        else if (m_modifAtt != 0) effet += "\nEffet attaque : " + m_modifAtt;
+        if (m_defense != 0) {
+            effet += "Effet défense : " + m_defense;
+            effet += "\n"; // Ajoute un retour à la ligne si effet n'est pas vide
+        }
+    
+        if (m_modifAtt != 0) {
+            effet += "Effet attaque : " + m_modifAtt;
+            effet += "\n"; // Ajoute un retour à la ligne si effet n'est pas vide
+        }
      
-        else if (m_soinPassif != 0) effet += "\nEffet soin : " + m_soinPassif;
-
+        if (m_soinPassif != 0) {
+            effet += "Effet soin : " + m_soinPassif;
+            effet += "\n"; // Ajoute un retour à la ligne si effet n'est pas vide
+        }
+    
         return effet;
     }
 

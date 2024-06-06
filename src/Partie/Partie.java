@@ -104,7 +104,7 @@
 
                 tour++;
                 
-                if(tour == 100)
+                if(tour == 15)
                 {
                     estEnCours = false;
                 }
