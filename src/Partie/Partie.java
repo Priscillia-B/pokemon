@@ -12,12 +12,13 @@
 
         private Joueur m_joueur1;
         private Joueur m_joueur2;
+        private final static int NB_POKE_JOUEUR = 21;
 
         //Démarre une partie entre deux robots
         public Partie()
         {
-            m_joueur1 = new JRobot("Bot1", 20, this, 1);
-            m_joueur2 = new JRobot("Bot2", 21, this, 2);
+            m_joueur1 = new JRobot("Bot1", NB_POKE_JOUEUR-1, this, 1);
+            m_joueur2 = new JRobot("Bot2", NB_POKE_JOUEUR, this, 2);
             new RecupPartie(this);
         }
 
@@ -44,13 +45,13 @@
             Random rnd = new Random();
             if(rnd.nextBoolean())
             {
-                m_joueur1 = new JHumain(nomJoueur, 20, this, 1);
-                m_joueur2 = new JRobot("Bot", 21, this, 2);
+                m_joueur1 = new JHumain(nomJoueur, NB_POKE_JOUEUR-1, this, 1);
+                m_joueur2 = new JRobot("Bot", NB_POKE_JOUEUR, this, 2);
             }
             else
             {
-                m_joueur1 = new JRobot("Bot", 20, this, 1);
-                m_joueur2 = new JHumain(nomJoueur, 21, this, 2);
+                m_joueur1 = new JRobot("Bot", NB_POKE_JOUEUR-1, this, 1);
+                m_joueur2 = new JHumain(nomJoueur, NB_POKE_JOUEUR, this, 2);
             }
         }
 
@@ -59,13 +60,13 @@
             Random rnd = new Random();
             if(rnd.nextBoolean())
             {
-                m_joueur1 = new JHumain(nomJ1, 20, this, 1);
-                m_joueur2 = new JHumain(nomJ2, 21, this, 2);
+                m_joueur1 = new JHumain(nomJ1, NB_POKE_JOUEUR-1, this, 1);
+                m_joueur2 = new JHumain(nomJ2, NB_POKE_JOUEUR, this, 2);
             }
             else
             {
-                m_joueur1 = new JHumain(nomJ2, 20, this, 1);
-                m_joueur2 = new JHumain(nomJ1, 21, this, 2);
+                m_joueur1 = new JHumain(nomJ2, NB_POKE_JOUEUR-1, this, 1);
+                m_joueur2 = new JHumain(nomJ1, NB_POKE_JOUEUR, this, 2);
             }
         }
 
